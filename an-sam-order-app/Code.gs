@@ -9,6 +9,7 @@ const CONFIG = {
   SHEET_NAME: 'Khách hàng | Tổng hợp chi tiết', // tên tab chứa chi tiết đơn hàng
   PIN: '1234',        // ĐỔI mã này. Để '' nếu không muốn hỏi mã khi mở app.
   DONE_MARK: 'Xong',  // giá trị ghi vào cột A cho mỗi dòng mới
+  IMAGE_SHEET: 'Ảnh sản phẩm', // (tuỳ chọn) tab đổi/thêm ảnh: cột A = Tên hàng, cột B = link ảnh https://
   TITLE: 'An Sâm · Sổ đơn hàng'
 };
 
@@ -281,7 +282,20 @@ function readRows_(sh, L) {
 }
 
 function payload_(sh, L) {
-  return { ok: true, sheet: sh.getName(), rows: readRows_(sh, L) };
+  return { ok: true, sheet: sh.getName(), rows: readRows_(sh, L), images: readImages_() };
+}
+
+/** Đọc tab "Ảnh sản phẩm" (nếu có): cột A tên hàng, cột B link ảnh. */
+function readImages_() {
+  const out = {};
+  const sh = SpreadsheetApp.getActive().getSheetByName(CONFIG.IMAGE_SHEET);
+  if (!sh || sh.getLastRow() < 1) return out;
+  sh.getRange(1, 1, sh.getLastRow(), 2).getValues().forEach(function (row) {
+    const name = String(row[0] || '').trim();
+    const url = String(row[1] || '').trim();
+    if (name && /^https:\/\//i.test(url)) out[name] = url;
+  });
+  return out;
 }
 
 function verifyRefs_(sh, L, refs) {

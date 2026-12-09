@@ -41,10 +41,25 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - Ghi chú / Mua cho ai / Vấn đề sức khoẻ ghi ở dòng đầu tiên của đơn.
 - Nếu ô Tổng giá nhập / Lợi nhuận / STT / Số ngày mua đã có công thức kéo sẵn, app giữ công thức đó.
 
+## Ảnh sản phẩm
+- 12 sản phẩm đã có sẵn ảnh, lấy từ kojamart.com (đã thu nhỏ và nhúng thẳng vào app nên tải nhanh, không phụ thuộc website).
+- App tự nhận ảnh theo tên hàng (ví dụ tên có chữ "bổ gan" → ảnh Bổ gan), nên tên viết hơi khác vẫn ra đúng ảnh.
+- **Sâm tươi** chưa có ảnh (Koja Mart không bán sâm tươi), app hiện chữ viết tắt "ST".
+- **Thêm hoặc đổi ảnh không cần sửa code:** tạo tab tên **Ảnh sản phẩm**. Cột A ghi tên hàng (giống cột "Tên hàng"), cột B dán link ảnh bắt đầu bằng `https://`. Lấy link: mở ảnh trên web → chuột phải → "Sao chép địa chỉ hình ảnh". Bấm ↻ trên app để tải lại.
+
+## Mẹo cho người mới dùng
+- **Aa+** ở góc trên: phóng to chữ và nút cho dễ nhìn (app nhớ lựa chọn).
+- Gõ tên khách quen → bấm **↻ Mua lại giống lần trước** để điền sẵn đúng các món lần trước, chỉ cần sửa số lượng.
+- Bấm vào ô sản phẩm nhiều lần = tăng số lượng.
+
 ## Cách app tính thống kê
 - **Doanh thu** = tổng Thành tiền, **không tính** đơn Biếu tặng (Biếu tặng hiện riêng theo giá nhập).
 - **Lượt mua** = số cặp (ngày, khách) khác nhau.
 - **Còn nợ** = các dòng có Thanh toán là "No"/"Chưa".
+- **Sản phẩm bán chạy**: xếp theo doanh thu, số lượng hoặc tiền lãi, kèm % doanh thu của từng món.
+- **Bán theo thứ trong tuần**: doanh thu trung bình mỗi Thứ 2…Chủ nhật (hiện khi chọn khoảng từ 14 ngày trở lên).
+- **Khách quen nên hỏi thăm**: khách đã mua từ 2 lần nhưng hơn 30 ngày chưa quay lại.
+- **Sản phẩm lâu chưa bán**: món từng bán được nhưng hơn 30 ngày chưa có đơn.
 - Danh sách sản phẩm và giá tự lấy từ lần bán gần nhất trong sheet. Muốn đổi giá: sửa giá ở đơn mới, hoặc thêm "Sản phẩm khác".
 
 ## Gặp lỗi?
