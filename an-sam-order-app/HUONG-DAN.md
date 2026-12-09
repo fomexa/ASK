@@ -52,6 +52,13 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - Gõ tên khách quen → bấm **↻ Mua lại giống lần trước** để điền sẵn đúng các món lần trước, chỉ cần sửa số lượng.
 - Bấm vào ô sản phẩm nhiều lần = tăng số lượng.
 
+## Tab Đơn hàng: Danh sách và Bảng thống kê
+- Nút gạt trên cùng: **Danh sách** (thẻ đơn theo ngày) hoặc **Bảng thống kê** (dạng bảng như Google Sheet).
+- **Bộ lọc dùng chung cho cả hai kiểu xem:** tên khách, Đã trả / Chưa trả / Biếu tặng, và trong nút "Lọc" có thời gian (hôm nay, 7 ngày, tháng này, 30 ngày, tháng trước, năm nay, tuỳ chọn), sản phẩm, cách trả tiền, quan hệ.
+- **Xem theo:** Từng dòng (giống sheet) · Theo ngày · Theo tháng · Theo khách · Theo sản phẩm. Dòng **Tổng** luôn ở cuối bảng.
+- Bấm vào **tiêu đề cột** để sắp xếp (bấm lần nữa để đảo chiều). Ở chế độ Từng dòng, bấm vào một dòng để mở đơn.
+- **Sao chép bảng**: copy đúng bảng đang lọc, mở Google Sheet và dán (Ctrl+V) để lưu hoặc gửi báo cáo.
+
 ## Cách app tính thống kê
 - **Doanh thu** = tổng Thành tiền, **không tính** đơn Biếu tặng (Biếu tặng hiện riêng theo giá nhập).
 - **Lượt mua** = số cặp (ngày, khách) khác nhau.
