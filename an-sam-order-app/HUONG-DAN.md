@@ -63,8 +63,8 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 
 ## Tab Doanh thu: 4 khối, đọc từ trên xuống
 1. **Bán được bao nhiêu?** Doanh thu, tiền lãi, tiền nhập hàng của khoảng đang chọn. "Tháng này" so với đúng số ngày đó của tháng trước.
-2. **Cần chú ý** (luôn tính đến hôm nay): lâu chưa ghi đơn, đơn chưa thu tiền (bấm tên khách để ghi đã thu), khách quen lâu chưa quay lại (ẩn khi sheet thiếu đơn từ 30 ngày).
-3. **Từng tháng ra sao?** Doanh thu và lãi mỗi tháng. Bấm vào một tháng để xem riêng tháng đó.
+2. **Cả năm ra sao?** Đủ T1 đến T12 như tab "Doanh Thu - Lợi nhuận", có tổng năm, tháng cao nhất và trung bình. Đổi sang **Theo quý**, hoặc **Theo năm** khi đã có từ 2 năm. Bấm vào một tháng/quý để xem riêng. **Xem bảng số đầy đủ** hiện số chính xác, % lãi, số đơn, biếu tặng.
+3. **Cần chú ý** (luôn tính đến hôm nay): lâu chưa ghi đơn, đơn chưa thu tiền (bấm tên khách để ghi đã thu), khách quen lâu chưa quay lại (ẩn khi sheet thiếu đơn từ 30 ngày).
 4. **Món nào bán chạy?** 5 món đứng đầu, gộp các loại gói/hộp của cùng một món.
 - Biểu đồ từng ngày, từng loại hàng, thứ trong tuần, khách mua nhiều, tiền về đâu: bấm **Xem kỹ hơn** ở cuối trang.
 

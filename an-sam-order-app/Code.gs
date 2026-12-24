@@ -47,7 +47,7 @@ const FALLBACK = { status: 1, stt: 2, year: 3, month: 4, day: 5, name: 6, visits
   note: 21, info: 22, purpose: 23, forWhom: 24, health: 25 };
 const REQUIRED = ['year', 'month', 'day', 'name', 'product', 'qty', 'total'];
 // Cột tính toán: nếu ô đích đã có công thức thì giữ công thức, không ghi đè.
-// Không giữ công thức giá nhập/lợi nhuận: chúng trỏ tới tab BẢNG GIÁ SẢN PHẨM (không có trong file này) nên ra #REF!.
+// Giá nhập/lợi nhuận ghi bằng số, không giữ công thức: sau này sửa BẢNG GIÁ SẢN PHẨM thì lãi của đơn cũ không bị đổi theo.
 const KEEP_FORMULA = ['stt', 'visits'];
 
 /* ---------------- Web app ---------------- */

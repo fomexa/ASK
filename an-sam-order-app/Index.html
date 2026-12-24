@@ -301,9 +301,14 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 .trow > span:not(.ph) { flex: 1; min-width: 0; } .trow b { display: block; font-size: 16px; } .trow small { color: var(--muted); font-size: 14px; } .trow strong { white-space: nowrap; font-size: 16px; }
 .trow a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: var(--ok-soft); color: var(--ok-fg); font-weight: 700; text-decoration: none; }
 .mrow { width: 100%; min-height: 52px; border: 1.5px solid transparent; border-radius: var(--r-sm); background: none; padding: 6px 8px; display: grid; grid-template-columns: 34px minmax(0, 1fr) 84px; gap: 10px; align-items: center; text-align: left; }
+.wide .mrow { grid-template-columns: 54px minmax(0, 1fr) 84px; } .mrow:disabled { opacity: .55; cursor: default; }
 .mrow.on { background: var(--hl); border-color: var(--hl-line); color: var(--hl-fg); }
 .mrow .tr { display: block; height: 24px; } .mrow .tr > i { display: block; height: 100%; background: var(--bar); border-radius: 6px; overflow: hidden; } .mrow .tr i i { display: block; height: 100%; background: var(--success); }
 .mrow .mv { text-align: right; font-weight: 700; line-height: 1.25; } .mrow small { display: block; font-weight: 500; font-size: 13px; color: var(--ok-fg); } .mrow .none { color: var(--muted); font-weight: 500; font-size: 14px; } .mrow.on small { color: inherit; }
+
+.ysum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ysum div { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 10px 12px; min-width: 0; }
+.ysum small { display: block; color: var(--muted); font-size: 14px; } .ysum b { font-size: clamp(16px, 4.8vw, 24px); letter-spacing: -.01em; } .ysum .pf b { color: var(--ok-fg); }
+#yearTbl .tbl th, #yearTbl .tbl td { padding: 9px 10px; }
 
 /* Orders */
 .ofind { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
@@ -672,7 +677,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 
   /* ---------- State ---------- */
   var S = {
-    rows: [], catalog: [], customers: new Map(), relations: DEFAULT_RELATIONS.slice(), extraProducts: [], images: {}, groups: [], pick: null, openM: {},
+    rows: [], catalog: [], customers: new Map(), relations: DEFAULT_RELATIONS.slice(), extraProducts: [], images: {}, groups: [], pick: null, openM: {}, per: 'm', year: String(new Date().getFullYear()), yearTbl: false,
     rankBy: 'rev', rankAll: false,
     pin: store.get('ansam_pin') || '', tab: 'new', busy: false,
     form: null, npUnit: 'hộp', prodQuery: '',
@@ -724,12 +729,12 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       return arr[0];
     };
     var rows = [], id = 1, t = today();
-    for (var back = 80; back >= 0; back--) {
+    for (var back = Math.max(80, daysBetween(t.slice(0, 4) + '-01-01', t) - 1); back >= 0; back--) {
       var date = addDays(t, -back), n = Math.floor(rnd() * 3.2);
       if (back === 0) n = Math.max(n, 2);
       for (var k = 0; k < n; k++) {
         var p = back > 40 && rnd() < 0.25 ? pick(early) : pick(people), roll = rnd();
-        var paid = roll < 0.05 ? 'Biếu tặng' : roll < 0.13 ? 'No' : 'Yes';
+        var paid = roll < 0.05 ? 'Biếu tặng' : roll < 0.13 && back < 45 ? 'No' : 'Yes';
         var method = paid === 'Yes' ? (rnd() < 0.65 ? 'Bank' : 'Cash') : '';
         var items = 1 + (rnd() < 0.3 ? 1 : 0);
         for (var j = 0; j < items; j++) {
@@ -1138,6 +1143,8 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       var k = iso(new Date(d.getFullYear(), d.getMonth() - 1, 1)).slice(0, 7), e = monthEnd(k), x = k + to.slice(7);
       return [k + '-01', S.range === 'month' && x < e ? x : e, S.range === 'month' ? 'cùng kỳ tháng trước' : 'tháng trước đó'];
     }
+    if (to > today()) return [from, addDays(from, -1), '']; // kỳ chưa hết: không so sánh
+    if (to === monthEnd(to.slice(0, 7)) && /-(01|04|07|10)-01$/.test(from) && len > 88 && len < 93) return [iso(new Date(d.getFullYear(), d.getMonth() - 3, 1)), addDays(from, -1), 'quý trước đó'];
     if (S.range === 'year') return [(d.getFullYear() - 1) + '-01-01', (d.getFullYear() - 1) + to.slice(4), 'cùng kỳ năm ngoái'];
     return [addDays(from, -len), addDays(from, -1), len === 1 ? 'hôm trước' : len + ' ngày trước đó'];
   }
@@ -1148,7 +1155,8 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   function renderStats() {
     var rg = rangeDates(), from = rg[0], to = rg[1], len = daysBetween(from, to);
     var monthKey = from.slice(8) === '01' && (to === monthEnd(from.slice(0, 7)) || S.range === 'month') && from.slice(0, 7) === to.slice(0, 7) ? from.slice(0, 7) : '';
-    var name = monthKey ? monthName(monthKey) : from === to ? dayLabel(from) : dm(from) + ' – ' + dm(to);
+    var qEnd = /-(01|04|07|10)-01$/.test(from) ? monthEnd(iso(new Date(+from.slice(0, 4), +from.slice(5, 7) + 1, 1)).slice(0, 7)) : '';
+    var name = monthKey ? monthName(monthKey) : qEnd && qEnd === to ? 'Quý ' + Math.ceil(from.slice(5, 7) / 3) + '/' + from.slice(0, 4) : from.slice(4) + to.slice(4) === '-01-01-12-31' && from.slice(0, 4) === to.slice(0, 4) ? 'Năm ' + from.slice(0, 4) : from === to ? dayLabel(from) : dm(from) + ' – ' + dm(to);
     var main = { today: 1, '7d': 1, month: 1 }[S.range];
     $$('#view-stats [data-range]').forEach(function (b) { b.classList.toggle('on', b.dataset.range === S.range); });
     $('#rangeOther').classList.toggle('on', !main);
@@ -1158,7 +1166,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     $('#customRange').hidden = !(S.rangeMore && S.range === 'custom');
     if (S.range === 'custom') { $('#fromDate').value = from; $('#toDate').value = to; }
     var cur = calc(from, to), pr = prevRange(from, to), prev = calc(pr[0], pr[1]);
-    var html = sec('s1', 'Bán được bao nhiêu?', name, heroHTML(cur, prev, pr[2])) + todoHTML() + monthsHTML(monthKey);
+    var html = sec('s1', 'Bán được bao nhiêu?', name, heroHTML(cur, prev, pr[2])) + periodsHTML(from, to) + todoHTML();
     if (cur.prod.size) html += topProductsHTML(cur, name);
     if (len === 1 && cur.rows.length) html += '<div class="dayb"><div class="day-head"><span>Đơn trong ngày</span></div>' + groupOrders(cur.rows).map(orderCard).join('') + '</div>';
     var more = '';
@@ -1216,24 +1224,47 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     return sec('s3', 'Cần chú ý', 'Tính đến hôm nay', h || '<div>Mọi thứ ổn: đã thu đủ tiền, không có việc nào tồn.</div>');
   }
 
-  function monthsHTML(sel) {
-    var by = {}, first = '', now = today().slice(0, 7);
+  /** Tổng quan từng giai đoạn: đủ 12 tháng / 4 quý của một năm, hoặc so các năm với nhau. */
+  function periodsHTML(from, to) {
+    var t = today(), by = {}, years = {}, add = function (k, r) {
+      var m = by[k] = by[k] || { rev: 0, profit: 0, gift: 0, os: {} };
+      if (isGift(r)) { m.gift += r.cost; return; }
+      m.rev += r.total; m.profit += r.profit; m.os[r.date + '|' + norm(r.name)] = 1;
+    };
     S.rows.forEach(function (r) {
-      if (isGift(r) || r.date > today()) return;
-      var k = r.date.slice(0, 7), m = by[k] = by[k] || { rev: 0, profit: 0 };
-      m.rev += r.total; m.profit += r.profit; if (!first || k < first) first = k;
+      if (r.date > t) return;
+      var y = r.date.slice(0, 4), m = Number(r.date.slice(5, 7));
+      years[y] = 1; add(y, r); add(y + '-' + m, r); add(y + '-Q' + Math.ceil(m / 3), r);
     });
-    if (!first) return '';
-    var keys = [], d = parse(now + '-01');
-    while (iso(d).slice(0, 7) >= first && keys.length < 36) { keys.push(iso(d).slice(0, 7)); d.setMonth(d.getMonth() - 1); }
-    var show = S.allMonths ? keys : keys.slice(0, 6), max = Math.max.apply(null, show.map(function (k) { return by[k] ? by[k].rev : 0; }).concat([1]));
-    return sec('s2', 'Từng tháng ra sao?', 'Bấm để xem', '<div class="legend"><span><i style="background:var(--bar)"></i>Doanh thu</span><span><i style="background:var(--success)"></i>Tiền lãi</span><span>T' + Number(now.slice(5)) + ' tính đến hôm nay</span></div><div>' +
-      show.map(function (k) {
-        var m = by[k], l = 'T' + Number(k.slice(5));
-        return '<button class="mrow' + (k === sel ? ' on' : '') + '" type="button" data-mon="' + k + '" aria-label="' + monthName(k) + (m ? ', doanh thu ' + money(m.rev) + ', lãi ' + money(m.profit) : ', chưa có đơn') + '"><b>' + l + '</b>' +
-          (m ? '<span class="tr"><i style="width:' + Math.max(2, m.rev / max * 100) + '%"><i style="width:' + Math.max(0, Math.min(100, m.rev ? m.profit / m.rev * 100 : 0)) + '%"></i></i></span><span class="mv num">' + tr(m.rev) + '<small>lãi ' + tr(m.profit) + '</small></span>'
-            : '<span class="none">Chưa có đơn</span><span></span>') + '</button>';
-      }).join('') + '</div>' + (keys.length > 6 ? '<button class="btn ghost block" type="button" data-act="all-months">' + (S.allMonths ? 'Thu gọn' : 'Xem cả ' + keys.length + ' tháng') + '</button>' : ''));
+    var ys = Object.keys(years).sort(); if (!ys.length) return '';
+    if (!years[S.year]) S.year = ys[ys.length - 1];
+    if (S.per === 'y' && ys.length < 2) S.per = 'm';
+    var Y = S.year, tot = by[Y], two = function (n) { return (n < 10 ? '0' : '') + n; };
+    var ps = S.per === 'y' ? ys.map(function (y) { return { k: y, l: y, full: 'Năm ' + y, a: y + '-01-01', b: y + '-12-31' }; })
+      : S.per === 'q' ? [1, 2, 3, 4].map(function (q) { return { k: Y + '-Q' + q, l: 'Quý ' + q, full: 'Quý ' + q + '/' + Y, a: Y + '-' + two(q * 3 - 2) + '-01', b: monthEnd(Y + '-' + two(q * 3)) }; })
+      : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (m) { var k = Y + '-' + two(m); return { k: Y + '-' + m, l: 'T' + m, full: 'Tháng ' + m + '/' + Y, a: k + '-01', b: monthEnd(k), mon: k }; });
+    var got = ps.filter(function (p) { return by[p.k] && by[p.k].rev; }), n = function (m) { return Object.keys(m.os).length; };
+    var max = Math.max.apply(null, got.map(function (p) { return by[p.k].rev; }).concat([1]));
+    var best = got.slice().sort(function (a, b) { return by[b.k].rev - by[a.k].rev; })[0];
+    var unit = { m: 'tháng', q: 'quý', y: 'năm' }[S.per], sum = got.reduce(function (x, p) { return x + by[p.k].rev; }, 0);
+    var chip = function (attr, v, l, on) { return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-' + attr + '="' + v + '">' + l + '</button>'; };
+    var h = (ys.length > 1 && S.per !== 'y' ? '<div class="chips">' + ys.map(function (y) { return chip('year', y, 'Năm ' + y, y === Y); }).join('') + '</div>' : '') +
+      (S.per === 'y' ? '' : '<div class="ysum num"><div><small>Tổng doanh thu</small><b>' + money(tot.rev) + '</b></div><div class="pf"><small>Tổng lãi (' + Math.round(tot.profit / (tot.rev || 1) * 100) + '%)</small><b>' + money(tot.profit) + '</b></div></div>') +
+      '<div class="chips">' + chip('per', 'm', 'Theo tháng', S.per === 'm') + chip('per', 'q', 'Theo quý', S.per === 'q') + (ys.length > 1 ? chip('per', 'y', 'Theo năm', S.per === 'y') : '') + '</div>' +
+      (best && got.length > 1 ? '<div>Cao nhất: <b>' + best.full.toLowerCase() + '</b>. Trung bình <b class="num">' + tr(sum / got.length) + '</b> mỗi ' + unit + ' có đơn.</div>' : '') +
+      '<div class="legend"><span><i style="background:var(--bar)"></i>Doanh thu</span><span><i style="background:var(--success)"></i>Tiền lãi</span></div><div' + (S.per === 'm' ? '' : ' class="wide"') + '>';
+    h += ps.map(function (p) {
+      var m = by[p.k], has = m && m.rev, on = p.a === from && (p.b === to || to === t && p.b > t);
+      return '<button class="mrow' + (on ? ' on' : '') + '" type="button" ' + (p.mon ? 'data-mon="' + p.mon + '"' : 'data-pf="' + p.a + '" data-pt="' + p.b + '"') + (p.a > t ? ' disabled' : '') +
+        ' aria-label="' + p.full + (has ? ', doanh thu ' + money(m.rev) + ', lãi ' + money(m.profit) : ', chưa có đơn') + '"><b>' + p.l + '</b>' +
+        (has ? '<span class="tr"><i style="width:' + Math.max(2, m.rev / max * 100) + '%"><i style="width:' + Math.max(0, Math.min(100, m.profit / m.rev * 100)) + '%"></i></i></span><span class="mv num">' + tr(m.rev) + '<small>lãi ' + tr(m.profit) + '</small></span>'
+          : '<span class="none">' + (p.a > t ? 'Chưa tới' : 'Chưa có đơn') + '</span><span></span>') + '</button>';
+    }).join('') + '</div>';
+    var line = function (l, m, c) { return '<tr><td class="stick">' + l + '</td><td class="n">' + money(m.rev) + '</td><td class="n">' + money(m.profit) + '</td><td class="n">' + Math.round(m.profit / (m.rev || 1) * 100) + '%</td><td class="n">' + fmt(n(m)) + '</td><td class="n">' + money(m.gift) + '</td></tr>'; };
+    h += '<details class="more" id="yearTbl"' + (S.yearTbl ? ' open' : '') + '><summary>Xem bảng số đầy đủ</summary><div><div class="tbl-wrap" tabindex="0" aria-label="Bảng số từng ' + unit + '"><table class="tbl"><thead><tr><th class="stick">' + unit.charAt(0).toUpperCase() + unit.slice(1) +
+      '</th><th class="n">Doanh thu</th><th class="n">Lãi</th><th class="n">% lãi</th><th class="n">Đơn</th><th class="n">Biếu tặng</th></tr></thead><tbody>' +
+      ps.filter(function (p) { return by[p.k]; }).map(function (p) { return line(p.l, by[p.k]); }).join('') + '</tbody>' + (S.per === 'y' ? '' : '<tfoot>' + line('Cả năm', tot) + '</tfoot>') + '</table></div></div></details>';
+    return sec('s2', S.per === 'y' ? 'Các năm ra sao?' : 'Cả năm ' + Y + ' ra sao?', 'Bấm để xem', h);
   }
   function tr(n) { return (Math.round(n / 1e5) / 10).toLocaleString('vi-VN') + 'tr'; }
 
@@ -1756,6 +1787,9 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       else { S.range = 'custom'; S.from = d.mon + '-01'; S.to = monthEnd(d.mon); }
       renderStats(); return window.scrollTo(0, 0);
     }
+    if (d.pf) { S.selBar = null; S.rangeMore = false; S.range = 'custom'; S.from = d.pf; S.to = d.pt; renderStats(); return window.scrollTo(0, 0); }
+    if (d.per) { S.per = d.per; return renderStats(); }
+    if (d.year) { S.year = d.year; return renderStats(); }
     if (d.omon) { S.openM[d.omon] = t.getAttribute('aria-expanded') !== 'true'; return renderOrders(); }
     if (d.bar != null && t.matches('[data-bar]')) { S.selBar = S.selBar === +d.bar ? null : +d.bar; var rg = rangeDates(); return drawChart(rg[0], rg[1]); }
     if (d.ov) { S.oview = d.ov; return renderOrders(); }
@@ -1780,7 +1814,6 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     switch (d.act) {
       case 'reorder': return reorder();
       case 'range-more': S.rangeMore = !S.rangeMore; return renderStats();
-      case 'all-months': S.allMonths = !S.allMonths; return renderStats();
       case 'full-cols': S.fullCols = !S.fullCols; return renderOrders();
       case 'see-debt': S.f = { range: 'all', from: '', to: '', cust: '', prod: '', pay: 'debt', method: 'all', rel: '' }; $('#fCust').value = ''; S.oview = 'cards'; S.fOpen = false; return setTab('orders');
       case 'rank-all': S.rankAll = !S.rankAll; return renderStats();
@@ -1886,6 +1919,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   $('#saveBtn').addEventListener('click', save);
   $('#refreshBtn').addEventListener('click', load);
   document.addEventListener('toggle', function (e) {
+    if (e.target.id === 'yearTbl') { S.yearTbl = e.target.open; return; }
     if (e.target.id !== 'statsMore' || S.moreOpen === e.target.open) return;
     S.moreOpen = e.target.open;
     if (S.moreOpen) { var rg = rangeDates(); drawChart(rg[0], rg[1]); }
