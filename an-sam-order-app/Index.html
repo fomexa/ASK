@@ -531,7 +531,8 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   'use strict';
 
   /* ---------- Settings ---------- */
-  var DEFAULT_DISCOUNT = 10;            // % giảm giá mặc định (dữ liệu cũ đa số giảm 10%)
+  var TOP_PRODUCTS = 12;                // số ô sản phẩm hiện sẵn ở bước 2
+  var DEFAULT_DISCOUNT = 0;             // % giảm giá mặc định (giảm 10% chỉ phổ biến dịp khai trương – Tết)
   var DISCOUNTS = [0, 5, 10, 15, 20];
   var DEFAULT_RELATIONS = ['Gia đình', 'Bạn mẹ', 'Hàng xóm', 'Khách mới'];
   var UNITS = ['hộp', 'hộp bé', 'kg', 'gói', 'lọ', 'chai'];
@@ -543,6 +544,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var NF = new Intl.NumberFormat('vi-VN');
   var fmt = function (n) { return NF.format(Math.round(n || 0)); };
+  var fmtQty = function (q) { return NF.format(Math.round((q || 0) * 100) / 100); }; // số lượng có thể lẻ: 0,5 kg
   var money = function (n) { return fmt(n) + 'đ'; };
   var short = function (n) {
     var a = Math.abs(n);
@@ -551,7 +553,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     if (a >= 1e3) return Math.round(n / 1e3) + 'k';
     return String(Math.round(n));
   };
-  var norm = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/\s+/g, ' ').trim(); };
+  var norm = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').replace(/[–—]/g, '-').toLowerCase().replace(/\s+/g, ' ').trim(); };
   var parseMoney = function (s) { return Number(String(s || '').replace(/[^\d]/g, '')) || 0; };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
@@ -716,7 +718,12 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       var k = norm(r.product) + '|' + norm(r.unit);
       var c = cat.get(k);
       if (!c) { c = { key: k, product: r.product, unit: r.unit || 'hộp', list: 0, unitCost: 0, count: 0 }; cat.set(k, c); }
-      if (r.list > 0) c.list = r.list;
+      // Giá 1 đơn vị. Nhiều dòng "hộp bé" ghi giá niêm yết của cả hộp lớn, có dòng ghi 0: khi đó lấy giá bán thực tế.
+      var each = !isGift(r) && r.qty ? r.total / r.qty : 0;
+      if (each > 0 && (!r.list || r.qty >= 1 && each > r.list)) c.list = Math.round(each); // chưa có giá, hoặc vừa bán giá mới cao hơn
+      else if (each > 0 && /bé/i.test(r.unit) && each < r.list * 0.6) c.list = Math.round(r.list / Math.round(r.list / each)); // 1.200.000 / 12 hộp bé
+      else if (r.list > 0 && !isGift(r)) c.list = r.list;
+      else if (r.list > 0 && !c.list) c.list = r.list;
       var uc = r.unitCost || (r.qty ? r.cost / r.qty : 0);
       if (uc > 0) c.unitCost = uc;
       c.count++;
@@ -781,7 +788,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     var last = known ? lastOrderOf(known.name) : [];
     if (last.length && !f.items.length) {
       $('#custKnown').innerHTML += '<button class="reorder" type="button" data-act="reorder"><b>↻ Mua lại giống lần trước</b><span>' +
-        esc(last.map(function (r) { return r.product + (r.qty > 1 ? ' ×' + r.qty : ''); }).join(', ')) + '</span></button>';
+        esc(last.map(function (r) { return r.product + (r.qty !== 1 ? ' ×' + fmtQty(r.qty) : ''); }).join(', ')) + '</span></button>';
     }
     $('#relChips').innerHTML = S.relations.map(function (r) {
       return '<button class="chip' + (f.relation === r ? ' on' : '') + '" type="button" data-rel="' + esc(r) + '">' + esc(r) + '</button>';
@@ -824,12 +831,18 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     var inCart = {};
     S.form.items.forEach(function (it) { inCart[it.key] = it.qty; });
     var list = S.catalog.filter(function (p) { return !q || norm(p.product).indexOf(q) >= 0; });
+    // Danh sách dài: hiện trước các món hay bán nhất (và món đang chọn), còn lại bấm "Xem thêm".
+    var extra = 0;
+    if (!q && !S.allProds && list.length > TOP_PRODUCTS + 2) {
+      var top = list.filter(function (p, i) { return i < TOP_PRODUCTS || inCart[p.key]; });
+      extra = list.length - top.length; list = top;
+    }
     $('#tiles').innerHTML = list.map(function (p) {
       var qn = inCart[p.key];
       return '<button class="tile' + (qn ? ' on' : '') + '" type="button" data-prod="' + esc(p.key) + '">' +
-        (qn ? '<span class="badge num">' + qn + '</span>' : '') + photo(p.product, p.unit) +
+        (qn ? '<span class="badge num">' + fmtQty(qn) + '</span>' : '') + photo(p.product, p.unit) +
         '<b>' + esc(p.product) + '</b><span class="num">' + (p.list ? money(p.list) : 'Chưa có giá') + ' / ' + esc(p.unit) + '</span></button>';
-    }).join('') + '<button class="tile add" type="button" data-act="np-open"><b>+ Sản phẩm khác</b><span>Chưa có trong danh sách</span></button>';
+    }).join('') + (extra ? '<button class="tile add" type="button" data-act="all-prods"><b>Xem thêm</b><span>' + extra + ' sản phẩm nữa</span></button>' : '') + '<button class="tile add" type="button" data-act="np-open"><b>+ Sản phẩm khác</b><span>Chưa có trong danh sách</span></button>';
   }
 
   function lineLabel(it, i) {
@@ -847,8 +860,8 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     $('#cart').innerHTML = f.items.map(function (it, i) {
       return '<div class="line">' +
         '<div class="line-top">' + photo(it.product, it.unit, 'sm') + '<b>' + esc(it.product) + '<small class="num">' + money(it.list) + ' / ' + esc(it.unit) + '</small></b>' +
-        '<div class="stepper"><button type="button" data-qty="-1" data-i="' + i + '" aria-label="Bớt 1">−</button><output class="num">' + it.qty + '</output><button type="button" data-qty="1" data-i="' + i + '" aria-label="Thêm 1">+</button></div></div>' +
-        '<div class="line-bot"><span class="lb">' + lineLabel(it, i) + '</span>' +
+        '<div class="stepper"><button type="button" data-qty="-1" data-i="' + i + '" aria-label="Bớt 1">−</button><output class="num">' + fmtQty(it.qty) + '</output><button type="button" data-qty="1" data-i="' + i + '" aria-label="Thêm 1">+</button></div></div>' +
+        '<div class="line-bot"><span class="lb">' + lineLabel(it, i) + '</span>' + (it.qty === 1 ? '<button class="link" type="button" data-half="' + i + '">Lấy nửa</button>' : '') +
         '<input class="input money-in num" data-line="' + i + '" inputmode="numeric" value="' + fmt(lineTotal(it)) + '" aria-label="Thành tiền ' + esc(it.product) + '"></div>' +
         '</div>';
     }).join('');
@@ -1037,12 +1050,12 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       }).join('') + '</div>';
     if (all.length) {
       var top = all[0];
-      h += '<div class="insight">Bán chạy nhất: <b>' + esc(top.name) + '</b>, ' + fmt(top.qty) + ' ' + esc(top.unit) + ', ' +
+      h += '<div class="insight">Bán chạy nhất: <b>' + esc(top.name) + '</b>, ' + fmtQty(top.qty) + ' ' + esc(top.unit) + ', ' +
         Math.round(top.rev / totalRev * 100) + '% doanh thu.</div>';
     }
     h += '<div class="best">' + list.map(function (p, i) {
-      var main = by === 'qty' ? fmt(p.qty) + ' ' + p.unit : money(p[by]);
-      var side = by === 'qty' ? money(p.rev) : fmt(p.qty) + ' ' + p.unit;
+      var main = by === 'qty' ? fmtQty(p.qty) + ' ' + p.unit : money(p[by]);
+      var side = by === 'qty' ? money(p.rev) : fmtQty(p.qty) + ' ' + p.unit;
       return '<div class="best-row"><span class="rk' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' + photo(p.name, p.unit, 'sm') +
         '<div class="bd"><div class="bt"><span>' + esc(p.name) + '</span><b class="num">' + esc(main) + '</b></div>' +
         '<div class="meter"><i style="width:' + Math.max(2, p[by] / max * 100) + '%"></i></div>' +
@@ -1114,7 +1127,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     return '<span class="pill paid">' + (g.method === 'cash' ? 'Tiền mặt' : g.method === 'bank' ? 'Chuyển khoản' : 'Đã trả') + '</span>';
   }
   function orderCard(g) {
-    var names = g.items.map(function (r) { return r.product + (r.qty > 1 ? ' ×' + r.qty : ''); }).join(', ');
+    var names = g.items.map(function (r) { return r.product + (r.qty !== 1 ? ' ×' + fmtQty(r.qty) : ''); }).join(', ');
     return '<button class="order" type="button" data-order="' + esc(g.key) + '"><div class="o1"><b>' + esc(g.name) + '</b><strong class="num">' + money(g.total) + '</strong></div>' +
       '<div class="o2"><span>' + esc(names) + '</span>' + payPill(g) + '</div></button>';
   }
@@ -1291,7 +1304,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     if (!data.length) { $('#orderList').innerHTML = '<div class="empty">Chỉ có đơn biếu tặng trong bộ lọc này. Chọn "Từng dòng" để xem.</div>'; return; }
     var show = data.slice(0, S.tlimit);
     var cls = function (c) { return [c.stick ? 'stick' : '', (c.m || c.n || c.p) ? 'n' : '', c.cls || ''].join(' ').trim(); };
-    var cell = function (c, r) { var v = r[c.k]; return c.h ? c.h(r) : c.m ? money(v) : c.n ? fmt(v) : c.p ? Math.round((v || 0) * 100) + '%' : esc(v); };
+    var cell = function (c, r) { var v = r[c.k]; return c.h ? c.h(r) : c.m ? money(v) : c.n ? fmtQty(v) : c.p ? Math.round((v || 0) * 100) + '%' : esc(v); };
     var sums = {}, sumRev = 0, sumProfit = 0;
     data.forEach(function (r) {
       if (r._gift) return;
@@ -1299,7 +1312,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       sumRev += r.rev || r.total || 0; sumProfit += r.profit || 0;
     });
     var foot = cols.map(function (c, i) {
-      var v = i === 0 ? 'Tổng' : c.sum ? (c.m ? money(sums[c.k]) : fmt(sums[c.k])) : c.k === 'margin' ? (sumRev ? Math.round(sumProfit / sumRev * 100) + '%' : '') : c.k === 'share' ? '100%' : '';
+      var v = i === 0 ? 'Tổng' : c.sum ? (c.m ? money(sums[c.k]) : fmtQty(sums[c.k])) : c.k === 'margin' ? (sumRev ? Math.round(sumProfit / sumRev * 100) + '%' : '') : c.k === 'share' ? '100%' : '';
       return '<td class="' + cls(c) + '">' + v + '</td>';
     }).join('');
     var h = '<div class="tbl-tools"><span class="label">' + fmt(data.length) + (isRows ? ' dòng · bấm vào dòng để xem đơn' : ' nhóm · không tính biếu tặng') + ' · vuốt ngang để xem thêm cột</span>' +
@@ -1359,7 +1372,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     h += '<dl class="kv">' + (r0.relation ? '<dt>Quan hệ</dt><dd>' + esc(r0.relation) + '</dd>' : '') + (r0.phone ? '<dt>SĐT</dt><dd class="num">' + esc(r0.phone) + '</dd>' : '') +
       (r0.address ? '<dt>Địa chỉ</dt><dd>' + esc(r0.address) + '</dd>' : '') + (note ? '<dt>Ghi chú</dt><dd>' + esc(note) + '</dd>' : '') + (extra ? '<dt>Chăm sóc</dt><dd>' + esc(extra) + '</dd>' : '') + '</dl>';
     h += '<table class="items"><tbody>' + g.items.map(function (r) {
-      return '<tr><td style="width:48px;padding-right:10px">' + photo(r.product, r.unit, 'xs') + '</td><td>' + esc(r.product) + '<br><small class="num">' + r.qty + ' ' + esc(r.unit) + ' × ' + money(r.list) + '</small></td><td class="num">' + money(r.total) + '</td></tr>';
+      return '<tr><td style="width:48px;padding-right:10px">' + photo(r.product, r.unit, 'xs') + '</td><td>' + esc(r.product) + '<br><small class="num">' + fmtQty(r.qty) + ' ' + esc(r.unit) + ' × ' + money(r.list) + '</small></td><td class="num">' + money(r.total) + '</td></tr>';
     }).join('') + '<tr><td></td><td><b>Tổng</b><br><small class="num">Giá nhập ' + money(g.cost) + '</small></td><td class="num"><b>' + money(g.total) + '</b><br><small>Lãi ' + money(g.profit) + '</small></td></tr></tbody></table>';
     h += '<div class="actions">';
     if (g.debt) h += '<div class="row2"><button class="btn ok" type="button" data-act="paid-bank">Đã thu · Chuyển khoản</button><button class="btn ok" type="button" data-act="paid-cash">Đã thu · Tiền mặt</button></div>';
@@ -1447,9 +1460,10 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     if (!f.name.trim()) { toast('Nhập tên khách trước nhé'); $('#custName').focus(); return; }
     if (!f.items.length) { toast('Chọn ít nhất 1 sản phẩm'); return; }
     var relOther = $('#custRelOther').value.trim();
+    var old = S.customers.get(norm(f.name)) || {}; // khách quen gõ tay tên: lấy lại thông tin đã có
     var payload = {
       date: f.date, pay: f.pay, note: f.note.trim(), forWhom: f.forWhom.trim(), health: f.health.trim(), purpose: f.purpose.trim(),
-      customer: { name: f.name.trim(), relation: relOther || f.relation, phone: f.phone.trim(), address: f.address.trim() },
+      customer: { name: f.name.trim(), relation: relOther || f.relation || old.relation || '', phone: f.phone.trim() || old.phone || '', address: f.address.trim() || old.address || '' },
       items: f.items.map(function (it) { return { product: it.product, unit: it.unit, list: it.list, qty: it.qty, total: lineTotal(it), unitCost: it.unitCost }; })
     };
     var total = payload.items.reduce(function (s, it) { return s + it.total; }, 0);
@@ -1468,7 +1482,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     });
   }
   function resetForm() {
-    S.form = newForm(); S.prodQuery = '';
+    S.form = newForm(); S.prodQuery = ''; S.allProds = false;
     ['custName', 'custPhone', 'custAddr', 'custRelOther', 'orderNote', 'forWhom', 'health', 'purpose', 'prodSearch'].forEach(function (id) { $('#' + id).value = ''; });
     $('#custMore').open = false; $('#newProd').hidden = true;
     renderNew();
@@ -1484,9 +1498,13 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     if (d.rel) { f.relation = f.relation === d.rel ? '' : d.rel; $('#custRelOther').value = ''; return renderCustomer(); }
     if (d.prod) return addProduct(d.prod);
     if (d.qty) {
-      var it = f.items[+d.i]; it.qty += +d.qty;
-      if (it.manual && it.qty > 0) it.total = Math.round(it.total / (it.qty - +d.qty) * it.qty);
+      var it = f.items[+d.i], q0 = it.qty; it.qty = Math.max(0, d.qty > 0 ? Math.floor(q0) + 1 : Math.ceil(q0) - 1);
+      if (it.manual && it.qty > 0) it.total = Math.round(it.total / q0 * it.qty);
       if (it.qty <= 0) f.items.splice(+d.i, 1);
+      renderProducts(); renderCart(); return renderSummary();
+    }
+    if (d.half) {
+      var ih = f.items[+d.half]; ih.qty = 0.5; if (ih.manual) ih.total = Math.round(ih.total / 2);
       renderProducts(); renderCart(); return renderSummary();
     }
     if (d.reset) { f.items[+d.reset].manual = false; renderCart(); return renderSummary(); }
@@ -1518,6 +1536,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       case 'reorder': return reorder();
       case 'rank-all': S.rankAll = !S.rankAll; return renderStats();
       case 'font': return setBig(!document.documentElement.classList.contains('big'));
+      case 'all-prods': S.allProds = true; return renderProducts();
       case 'np-open': $('#newProd').hidden = false; renderNpUnits(); $('#npName').focus(); return;
       case 'np-cancel': $('#newProd').hidden = true; return;
       case 'np-add': return addNewProduct();

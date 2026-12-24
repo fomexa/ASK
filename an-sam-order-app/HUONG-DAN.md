@@ -14,7 +14,8 @@ App nhập đơn trên điện thoại. Mỗi đơn được ghi thẳng vào ta
 
 ## Bước 2 — Kiểm tra
 1. Chọn hàm **kiemTra** ở thanh trên cùng → bấm **Chạy** → cấp quyền (Xem lại quyền → chọn tài khoản → Nâng cao → Đi tới… → Cho phép).
-2. Mở **Nhật ký thực thi**: phải thấy "Dòng tiêu đề: 2", số dòng đơn khoảng 370, và từng cột được ghép đúng chữ cái (ví dụ `K ← product`, `O ← total`).
+2. Mở **Nhật ký thực thi**: phải thấy "Dòng tiêu đề: 2", số dòng đơn khoảng 325, và từng cột được ghép đúng chữ cái (ví dụ `K ← product`, `O ← total`).
+3. Dòng nào có dấu **⚠** là dòng app không tính được (sai ngày hoặc có ô `#REF!`): sửa trong sheet rồi chạy lại.
 
 ## Bước 3 — Triển khai thành web app
 1. **Triển khai → Tùy chọn triển khai mới** → biểu tượng ⚙ → **Ứng dụng web**.
@@ -39,7 +40,9 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - Cột A ghi "Xong", STT tự tăng, "Số ngày mua" tự đếm số ngày khách đã mua.
 - Mỗi sản phẩm trong đơn là 1 dòng (giống cách bạn đang nhập).
 - Ghi chú / Mua cho ai / Vấn đề sức khoẻ ghi ở dòng đầu tiên của đơn.
-- Nếu ô Tổng giá nhập / Lợi nhuận / STT / Số ngày mua đã có công thức kéo sẵn, app giữ công thức đó.
+- Đơn mới ghi ngay dưới đơn cuối cùng, không ghi đè dòng ghi chú ở cuối sheet.
+- STT / Số ngày mua: giữ công thức kéo sẵn. Giá nhập / Lợi nhuận: app ghi số, vì công thức cũ trỏ tới tab BẢNG GIÁ SẢN PHẨM không có trong file nên ra `#REF!`.
+- Cột Doanh thu / Lợi nhuận ở tab **Doanh Thu - Lợi nhuận** là số gõ tay, không tự tăng theo đơn mới. Xem số mới nhất ở app: Đơn hàng → Bảng thống kê → Theo tháng.
 
 ## Ảnh sản phẩm
 - 12 sản phẩm đã có sẵn ảnh, lấy từ kojamart.com (đã thu nhỏ và nhúng thẳng vào app nên tải nhanh, không phụ thuộc website).
@@ -50,7 +53,9 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 ## Mẹo cho người mới dùng
 - **Aa+** ở góc trên: phóng to chữ và nút cho dễ nhìn (app nhớ lựa chọn).
 - Gõ tên khách quen → bấm **↻ Mua lại giống lần trước** để điền sẵn đúng các món lần trước, chỉ cần sửa số lượng.
-- Bấm vào ô sản phẩm nhiều lần = tăng số lượng.
+- Bấm vào ô sản phẩm nhiều lần = tăng số lượng. Bán nửa hộp / nửa ký: bấm **Lấy nửa**.
+- Bước 2 hiện 12 món hay bán nhất. Món khác: bấm **Xem thêm** hoặc gõ tên để tìm.
+- Giảm giá mặc định là **Không giảm**. Đổi mặc định: sửa `DEFAULT_DISCOUNT` trong `Index`.
 
 ## Tab Đơn hàng: Danh sách và Bảng thống kê
 - Nút gạt trên cùng: **Danh sách** (thẻ đơn theo ngày) hoặc **Bảng thống kê** (dạng bảng như Google Sheet).
@@ -67,7 +72,7 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - **Bán theo thứ trong tuần**: doanh thu trung bình mỗi Thứ 2…Chủ nhật (hiện khi chọn khoảng từ 14 ngày trở lên).
 - **Khách quen nên hỏi thăm**: khách đã mua từ 2 lần nhưng hơn 30 ngày chưa quay lại.
 - **Sản phẩm lâu chưa bán**: món từng bán được nhưng hơn 30 ngày chưa có đơn.
-- Danh sách sản phẩm và giá tự lấy từ lần bán gần nhất trong sheet. Muốn đổi giá: sửa giá ở đơn mới, hoặc thêm "Sản phẩm khác".
+- Danh sách sản phẩm và giá tự lấy từ lần bán gần nhất trong sheet. Hộp bé: app tự quy từ giá hộp lớn. Khi tăng giá: sửa Thành tiền ở đơn mới, từ đơn sau app dùng giá đó.
 
 ## Gặp lỗi?
 - *"Không tìm thấy tab…"*: tên tab bị đổi → sửa `SHEET_NAME` trong `Code.gs`.

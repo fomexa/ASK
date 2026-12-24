@@ -47,7 +47,8 @@ const FALLBACK = { status: 1, stt: 2, year: 3, month: 4, day: 5, name: 6, visits
   note: 21, info: 22, purpose: 23, forWhom: 24, health: 25 };
 const REQUIRED = ['year', 'month', 'day', 'name', 'product', 'qty', 'total'];
 // Cột tính toán: nếu ô đích đã có công thức thì giữ công thức, không ghi đè.
-const KEEP_FORMULA = ['stt', 'visits', 'cost', 'profit'];
+// Không giữ công thức giá nhập/lợi nhuận: chúng trỏ tới tab BẢNG GIÁ SẢN PHẨM (không có trong file này) nên ra #REF!.
+const KEEP_FORMULA = ['stt', 'visits'];
 
 /* ---------------- Web app ---------------- */
 
@@ -71,17 +72,18 @@ function addOrder(pin, order) {
     const L = layout_(sh);
     const rows = readRows_(sh, L);
 
-    // Dòng cuối cùng thực sự có dữ liệu (bỏ qua các dòng trống chỉ có công thức kéo sẵn).
-    const lastRow = sh.getLastRow();
-    let lastData = L.headerRow;
-    if (lastRow > L.headerRow) {
-      const n = lastRow - L.headerRow;
-      const names = sh.getRange(L.headerRow + 1, L.col.name, n, 1).getValues();
-      const prods = sh.getRange(L.headerRow + 1, L.col.product, n, 1).getValues();
-      for (let i = 0; i < n; i++) {
-        if (String(names[i][0]).trim() || String(prods[i][0]).trim()) lastData = L.headerRow + 1 + i;
-      }
+    // Ghi ngay dưới đơn hợp lệ cuối cùng. Các dòng kéo sẵn công thức và dòng ghi chú khách hỏi mua ở cuối sheet không tính là đơn.
+    const start = rows.reduce(function (m, r) { return Math.max(m, r.r); }, L.headerRow) + 1;
+    const count = o.items.length;
+    // Nếu các dòng sắp ghi đã có tên hoặc sản phẩm (ví dụ dòng ghi chú) thì chèn dòng mới, không ghi đè.
+    const free = Math.max(0, Math.min(count, sh.getMaxRows() - start + 1));
+    let blank = 0;
+    if (free) {
+      const names = sh.getRange(start, L.col.name, free, 1).getValues();
+      const prods = sh.getRange(start, L.col.product, free, 1).getValues();
+      while (blank < free && !String(names[blank][0]).trim() && !String(prods[blank][0]).trim()) blank++;
     }
+    if (blank < count) sh.insertRowsAfter(start + blank - 1, count - blank);
 
     let stt = 0;
     rows.forEach(function (r) { if (r.stt > stt) stt = r.stt; });
@@ -90,11 +92,6 @@ function addOrder(pin, order) {
     rows.forEach(function (r) { if (norm_(r.name) === key) dates[r.date] = true; });
     dates[o.date] = true;
     const visits = Object.keys(dates).length;
-
-    const start = lastData + 1;
-    const count = o.items.length;
-    const need = start + count - 1 - sh.getMaxRows();
-    if (need > 0) sh.insertRowsAfter(sh.getMaxRows(), need);
 
     const range = sh.getRange(start, 1, count, L.lastCol);
     const values = range.getValues();
@@ -120,7 +117,7 @@ function addOrder(pin, order) {
       put('stt', stt + 1 + i);
       put('year', ymd[0]);
       put('month', ymd[1]);
-      put('day', ymd[2]);
+      put('day', serial_(ymd));
       put('name', text_(o.customer.name));
       put('visits', visits);
       put('address', text_(o.customer.address));
@@ -144,6 +141,8 @@ function addOrder(pin, order) {
       }
     });
     range.setValues(out);
+    // Cột Day lưu ngày đầy đủ, chỉ hiện số ngày — giống các dòng cũ và để công thức "Số ngày mua" đếm đúng.
+    sh.getRange(start, L.col.day, count, 1).setNumberFormat('dd');
     SpreadsheetApp.flush();
     return payload_(sh, L);
   });
@@ -190,6 +189,22 @@ function kiemTra() {
     Logger.log((L.col[f] ? colName_(L.col[f]) : '—') + '  ←  ' + f);
   });
   if (rows.length) Logger.log('Dòng cuối: ' + JSON.stringify(rows[rows.length - 1]));
+
+  // Các dòng app không tính được: cần sửa tay trong sheet.
+  const last = sh.getLastRow();
+  if (last <= L.headerRow) return;
+  const vals = sh.getRange(L.headerRow + 1, 1, last - L.headerRow, L.lastCol).getValues();
+  const ok = {};
+  rows.forEach(function (r) { ok[r.r] = true; });
+  vals.forEach(function (row, i) {
+    const r = L.headerRow + 1 + i;
+    const name = String(row[L.col.name - 1]).trim(), product = String(row[L.col.product - 1]).trim();
+    if (!name && !product) return;
+    if (!ok[r]) Logger.log('⚠ Dòng ' + r + ' bị bỏ qua (thiếu hoặc sai ngày/tên/sản phẩm): ' + name + ' – ' + product);
+    else if (['total', 'cost', 'profit'].some(function (f) { return L.col[f] && /^#/.test(String(row[L.col[f] - 1])); })) {
+      Logger.log('⚠ Dòng ' + r + ' có ô lỗi (#REF!…), lãi đang tính là 0: ' + name + ' – ' + product);
+    }
+  });
 }
 
 /* ---------------- Helpers ---------------- */
@@ -239,6 +254,7 @@ function readRows_(sh, L) {
   if (last <= L.headerRow) return [];
   const vals = sh.getRange(L.headerRow + 1, 1, last - L.headerRow, L.lastCol).getValues();
   const get = function (row, f) { return L.col[f] ? row[L.col[f] - 1] : ''; };
+  const tz = SpreadsheetApp.getActive().getSpreadsheetTimeZone();
   const out = [];
   vals.forEach(function (row, i) {
     const name = String(get(row, 'name')).trim();
@@ -246,10 +262,13 @@ function readRows_(sh, L) {
     let y = get(row, 'year'), m = get(row, 'month'), d = get(row, 'day');
     if (y instanceof Date) y = y.getFullYear();
     if (m instanceof Date) m = m.getMonth() + 1;
-    if (d instanceof Date) d = d.getDate();
+    if (d instanceof Date) d = Utilities.formatDate(d, tz, 'd'); // theo múi giờ của sheet, tránh lệch 1 ngày
     y = num_(y); m = num_(m); d = num_(d);
     if (!name || !product || y < 2000 || m < 1 || m > 12 || d < 1 || d > 31) return;
-    const qty = num_(get(row, 'qty')) || 1;
+    let q = get(row, 'qty');
+    // Gõ "1/2" (nửa hộp) thì Google Sheets tự đổi thành ngày 1 tháng 2: đọc ngược lại thành 0,5.
+    if (q instanceof Date) q = Number(Utilities.formatDate(q, tz, 'd')) / Number(Utilities.formatDate(q, tz, 'M'));
+    const qty = num_(q) || 1;
     const total = num_(get(row, 'total'));
     const unitCost = num_(get(row, 'unitCost'));
     const costCell = get(row, 'cost');
@@ -349,6 +368,8 @@ function text_(s) {
   return s;
 }
 function str_(v) { return v === null || v === undefined ? '' : String(v).trim(); }
+/** Số thứ tự ngày của Google Sheets (không phụ thuộc múi giờ). */
+function serial_(ymd) { return Math.round((Date.UTC(ymd[0], ymd[1] - 1, ymd[2]) - Date.UTC(1899, 11, 30)) / 86400000); }
 function pad_(n) { return (n < 10 ? '0' : '') + n; }
 function num_(v) {
   if (typeof v === 'number') return isFinite(v) ? v : 0;
