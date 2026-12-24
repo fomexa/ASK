@@ -55,6 +55,7 @@ const KEEP_FORMULA = ['stt', 'visits'];
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle(CONFIG.TITLE)
+    .setFaviconUrl('https://ansamkorea.com/wp-content/uploads/2026/04/An-Sam-Korea-logo-300x300.png')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }
 

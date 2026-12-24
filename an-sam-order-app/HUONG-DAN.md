@@ -61,20 +61,27 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - Bước 2 hiện 12 món hay bán nhất. Món khác: bấm **Xem thêm** hoặc gõ tên để tìm.
 - Giảm giá mặc định là **Không giảm**. Đổi mặc định: sửa `DEFAULT_DISCOUNT` trong `Index`.
 
-## Tab Đơn hàng: Danh sách và Bảng thống kê
-- Nút gạt trên cùng: **Danh sách** (thẻ đơn theo ngày) hoặc **Bảng thống kê** (dạng bảng như Google Sheet).
-- **Bộ lọc dùng chung cho cả hai kiểu xem:** tên khách, Đã trả / Chưa trả / Biếu tặng, và trong nút "Lọc" có thời gian (hôm nay, 7 ngày, tháng này, 30 ngày, tháng trước, năm nay, tuỳ chọn), sản phẩm, cách trả tiền, quan hệ.
-- **Xem theo:** Từng dòng (giống sheet) · Theo ngày · Theo tháng · Theo khách · Theo sản phẩm. Dòng **Tổng** luôn ở cuối bảng.
-- Bấm vào **tiêu đề cột** để sắp xếp (bấm lần nữa để đảo chiều). Ở chế độ Từng dòng, bấm vào một dòng để mở đơn.
-- **Sao chép bảng**: copy đúng bảng đang lọc, mở Google Sheet và dán (Ctrl+V) để lưu hoặc gửi báo cáo.
+## Tab Doanh thu: 4 khối, đọc từ trên xuống
+1. **Bán được bao nhiêu?** Doanh thu, tiền lãi, tiền nhập hàng của khoảng đang chọn. "Tháng này" so với đúng số ngày đó của tháng trước.
+2. **Cần chú ý** (luôn tính đến hôm nay): lâu chưa ghi đơn, đơn chưa thu tiền (bấm tên khách để ghi đã thu), khách quen lâu chưa quay lại (ẩn khi sheet thiếu đơn từ 30 ngày).
+3. **Từng tháng ra sao?** Doanh thu và lãi mỗi tháng. Bấm vào một tháng để xem riêng tháng đó.
+4. **Món nào bán chạy?** 5 món đứng đầu, gộp các loại gói/hộp của cùng một món.
+- Biểu đồ từng ngày, từng loại hàng, thứ trong tuần, khách mua nhiều, tiền về đâu: bấm **Xem kỹ hơn** ở cuối trang.
+
+## Tab Đơn hàng
+- Đơn gập theo tháng, tháng mới nhất mở sẵn. Bấm vào tháng để mở hoặc gập.
+- Chỉ đơn **Chưa trả** (vạch vàng) và **Biếu tặng** được tô nổi. Bấm **Chưa trả** để xem riêng.
+- **Lọc:** thời gian, sản phẩm, tình trạng, cách trả tiền, quan hệ. Áp dụng cho cả danh sách và bảng.
+- **Bảng:** xem dạng bảng, chọn Từng dòng · Theo ngày · Theo tháng · Theo khách · Theo sản phẩm. Mặc định hiện các cột chính, bấm **Hiện đủ cột** để xem hết. Bấm tiêu đề cột để sắp xếp.
+- **Sao chép bảng** luôn lấy đủ cột, mở Google Sheet và dán (Ctrl+V).
 
 ## Cách app tính thống kê
 - **Doanh thu** = tổng Thành tiền, **không tính** đơn Biếu tặng (Biếu tặng hiện riêng theo giá nhập).
-- **Lượt mua** = số cặp (ngày, khách) khác nhau.
-- **Còn nợ** = các dòng có Thanh toán là "No"/"Chưa".
-- **Sản phẩm bán chạy**: xếp theo doanh thu, số lượng hoặc tiền lãi, kèm % doanh thu của từng món.
+- **Số đơn** = số cặp (ngày, khách) khác nhau.
+- **Chưa thu tiền** = các dòng có Thanh toán là "No"/"Chưa".
+- **Chi tiết từng loại hàng**: xếp theo doanh thu, số lượng hoặc tiền lãi, kèm % doanh thu của từng món.
 - **Bán theo thứ trong tuần**: doanh thu trung bình mỗi Thứ 2…Chủ nhật (hiện khi chọn khoảng từ 14 ngày trở lên).
-- **Khách quen nên hỏi thăm**: khách đã mua từ 2 lần nhưng hơn 30 ngày chưa quay lại.
+- **Khách quen lâu chưa quay lại**: khách đã mua từ 2 lần nhưng hơn 30 ngày chưa quay lại.
 - **Sản phẩm lâu chưa bán**: món từng bán được nhưng hơn 30 ngày chưa có đơn.
 - Danh sách sản phẩm và giá tự lấy từ lần bán gần nhất trong sheet. Hộp bé: app tự quy từ giá hộp lớn. Khi tăng giá: sửa Thành tiền ở đơn mới, từ đơn sau app dùng giá đó.
 - **Nước hồng sâm (1, 5, 10, 20, 60 gói)** dùng giá cố định theo ansamkorea.com, ghi ở `PRICES` đầu phần script trong `Index`. Website đổi giá thì sửa số ở đó.

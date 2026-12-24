@@ -76,7 +76,7 @@ button { cursor: pointer; }
 /* Header */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line-soft); }
 .top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
-.logo { width: 38px; height: 38px; border-radius: 11px; background: var(--btn); display: grid; place-items: center; flex: none; }
+.logo { width: 48px; height: 48px; flex: none; background: url(data:image/webp;base64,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) center / contain no-repeat; }
 .brand { min-width: 0; flex: 1; }
 .brand b { display: block; font-size: 17px; letter-spacing: -.01em; }
 .brand small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
@@ -163,9 +163,6 @@ details.more > div { display: grid; gap: 10px; padding-top: 6px; }
 .insight { background: var(--surface-2); border-radius: var(--r-sm); padding: 10px 12px; font-size: 15px; }
 .sub { color: var(--muted); font-size: 13px; margin: -6px 0 0; }
 html.big body { zoom: 1.15; }
-.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: 12px; padding: 4px; gap: 4px; }
-.seg button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; font-size: 15px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 6px; }
-.seg button.on { background: var(--surface); color: var(--accent-text); box-shadow: var(--shadow); }
 .fbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .fbar .chip { white-space: normal; text-align: left; }
 .tbl-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -185,11 +182,12 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 .tbl tr.gift td { color: var(--muted); }
 .tbl tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--surface-2); font-weight: 700; border-bottom: 0; }
 .tbl tfoot td.stick { z-index: 3; }
+.tbl td.nm { white-space: normal; min-width: 96px; max-width: 130px; }
 .tbl td.note { white-space: normal; min-width: 180px; max-width: 280px; }
 .tbl .prod { display: flex; align-items: center; gap: 8px; white-space: normal; min-width: 150px; max-width: 200px; line-height: 1.3; }
 @media (max-width: 520px) { .tbl .stick .prod { min-width: 120px; max-width: 140px; } .tbl th, .tbl td { padding: 8px 10px; } }
 .tbl .ph.xs { width: 32px; height: 32px; }
-.card, .order, .best, .rank, .care, .hero-kpi, .bd, .sheet, .actions, .field, .cart, .line, .rank-row { grid-template-columns: minmax(0, 1fr); }
+.card, .order, .best, .rank, .care, .bd, .sheet, .actions, .field, .cart, .line, .rank-row { grid-template-columns: minmax(0, 1fr); }
 .font-btn { font-weight: 700; font-size: 15px; width: auto; padding: 0 10px; }
 .font-btn[aria-pressed="true"] { background: var(--hl); border-color: var(--hl-line); color: var(--hl-fg); }
 
@@ -264,20 +262,6 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 .tabs button.on svg { background: var(--surface-2); border-radius: 999px; padding: 2px 14px; width: 56px; height: 28px; }
 
 /* Stats */
-.range-info { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
-.hero-kpi { display: grid; gap: 4px; }
-.hero-kpi .v { font-size: clamp(30px, 8vw, 42px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
-.delta { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 999px; width: fit-content; }
-.delta.up { background: var(--ok-soft); color: var(--ok-fg); }
-.delta.down { background: var(--danger-soft); color: var(--danger); }
-.delta.flat { background: var(--surface-2); color: var(--muted); }
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-@media (max-width: 640px) { .kpis { grid-template-columns: 1fr 1fr; } }
-.kpi { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 2px; align-content: start; min-width: 0; }
-.kpi .k { font-size: 13px; color: var(--muted); font-weight: 500; }
-.kpi .v { font-size: 20px; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.kpi .s { font-size: 13px; color: var(--muted); }
-.kpi.warn .v { color: var(--warn-fg); }
 .chart { width: 100%; overflow: hidden; }
 .chart svg { display: block; }
 .chart .grid { stroke: var(--line-soft); stroke-width: 1; }
@@ -303,7 +287,37 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 .split small { color: var(--muted); font-size: 13px; }
 .split b { font-size: 16px; }
 
+/* Doanh thu: 4 khối trả lời 4 câu hỏi, phần còn lại gập trong "Xem kỹ hơn" */
+#statsBody, #statsMore > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.rtabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rtabs .chip { justify-content: center; padding: 8px 4px; min-height: 48px; font-weight: 600; white-space: normal; text-align: center; line-height: 1.2; border-radius: 14px; }
+.big-v { font-size: clamp(34px, 10vw, 46px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.cmp { font-size: 16px; font-weight: 600; } .cmp.up { color: var(--ok-fg); } .cmp.down { color: var(--danger); }
+.duo { height: 16px; border-radius: 8px; overflow: hidden; background: var(--bar); display: flex; } .duo i { background: var(--success); }
+.duo-l { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); } .duo-l b { display: block; font-size: 19px; color: var(--fg); } .duo-l div:first-child b { color: var(--ok-fg); } .duo-l div:last-child { text-align: right; }
+.todo { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.todo > b { font-size: 17px; } .todo > .amt { font-size: 26px; font-weight: 700; color: var(--warn-fg); line-height: 1.1; }
+.trow { width: 100%; min-height: 52px; border: 0; border-top: 1px solid var(--line-soft); background: none; padding: 8px 0 0; display: flex; align-items: center; gap: 10px; text-align: left; }
+.trow > span:not(.ph) { flex: 1; min-width: 0; } .trow b { display: block; font-size: 16px; } .trow small { color: var(--muted); font-size: 14px; } .trow strong { white-space: nowrap; font-size: 16px; }
+.trow a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: var(--ok-soft); color: var(--ok-fg); font-weight: 700; text-decoration: none; }
+.mrow { width: 100%; min-height: 52px; border: 1.5px solid transparent; border-radius: var(--r-sm); background: none; padding: 6px 8px; display: grid; grid-template-columns: 34px minmax(0, 1fr) 84px; gap: 10px; align-items: center; text-align: left; }
+.mrow.on { background: var(--hl); border-color: var(--hl-line); color: var(--hl-fg); }
+.mrow .tr { display: block; height: 24px; } .mrow .tr > i { display: block; height: 100%; background: var(--bar); border-radius: 6px; overflow: hidden; } .mrow .tr i i { display: block; height: 100%; background: var(--success); }
+.mrow .mv { text-align: right; font-weight: 700; line-height: 1.25; } .mrow small { display: block; font-weight: 500; font-size: 13px; color: var(--ok-fg); } .mrow .none { color: var(--muted); font-weight: 500; font-size: 14px; } .mrow.on small { color: inherit; }
+
 /* Orders */
+.ofind { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.ofind .chip { min-height: 52px; border-radius: var(--r-sm); font-weight: 600; }
+.oswitch { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .oswitch > [data-ov] { margin-left: auto; } .oswitch .chip { min-height: 44px; padding: 8px 12px; }
+.sumline { font-size: 15px; color: var(--muted); } .sumline b { color: var(--fg); }
+.mon { width: 100%; min-height: 64px; border: 2px solid var(--brand-2); border-radius: var(--r); background: var(--surface); padding: 10px 14px; display: flex; align-items: center; gap: 10px; text-align: left; }
+.mon span { flex: 1; min-width: 0; } .mon b { display: block; font-size: 18px; } .mon small { font-size: 14px; color: var(--muted); } .mon strong { font-size: 18px; white-space: nowrap; } .mon svg { flex: none; }
+.mon[aria-expanded="true"] { background: #1c4587; border-color: #1c4587; color: #fff; } .mon[aria-expanded="true"] small { color: #dbe6fb; } .mon[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dayb { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r); overflow: hidden; }
+.dayb .day-head { background: var(--surface-2); color: var(--fg); padding: 8px 14px; }
+.dayb .order { grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; box-shadow: none; }
+.dayb .order.debt { box-shadow: inset 5px 0 0 #e3a008; }
+.order .o2 em { font-style: normal; font-size: 13px; white-space: nowrap; }
 .day-head { font-size: 14px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; padding: 4px 2px 0; }
 .order { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 4px; box-shadow: var(--shadow); }
 .order .o1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
@@ -358,9 +372,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 
 <header class="top">
   <div class="wrap">
-    <div class="logo" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.6 2-1.6 4 0 6 1.6-2 1.6-4 0-6Z" fill="#ffe5a0" stroke="#ffe5a0"/><path d="M12 9v4"/><path d="M12 13c-2.5 0-4 1.6-4 3.6 0 1.4.6 2.6 1.4 3.4M12 13c2.5 0 4 1.6 4 3.6 0 1.4-.6 2.6-1.4 3.4M12 13v8"/></svg>
-    </div>
+    <div class="logo" aria-hidden="true"></div>
     <div class="brand">
       <b>An Sâm Korea</b>
       <small><i class="dot" id="syncDot"></i><span id="syncText">Đang tải…</span></small>
@@ -462,14 +474,17 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 
     <!-- ============ DOANH THU ============ -->
     <section class="view" id="view-stats" aria-label="Thống kê doanh thu" hidden>
-      <div class="chips scroll" id="rangeChips">
+      <div class="rtabs" id="rangeChips">
         <button class="chip solid" type="button" data-range="today">Hôm nay</button>
-        <button class="chip solid" type="button" data-range="7d">7 ngày qua</button>
+        <button class="chip solid" type="button" data-range="7d">7 ngày</button>
         <button class="chip solid" type="button" data-range="month">Tháng này</button>
-        <button class="chip solid" type="button" data-range="30d">30 ngày qua</button>
+        <button class="chip solid" type="button" id="rangeOther" data-act="range-more" aria-expanded="false">Khác ▾</button>
+      </div>
+      <div class="chips" id="rangeMore" hidden>
         <button class="chip solid" type="button" data-range="lastmonth">Tháng trước</button>
+        <button class="chip solid" type="button" data-range="30d">30 ngày qua</button>
         <button class="chip solid" type="button" data-range="year">Năm nay</button>
-        <button class="chip solid" type="button" data-range="custom">Tuỳ chọn</button>
+        <button class="chip solid" type="button" data-range="custom">Tự chọn ngày</button>
       </div>
       <div class="card" id="customRange" hidden>
         <div class="row2">
@@ -482,17 +497,13 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 
     <!-- ============ ĐƠN HÀNG ============ -->
     <section class="view" id="view-orders" aria-label="Đơn hàng" hidden>
-      <div class="seg" role="group" aria-label="Kiểu hiển thị">
-        <button type="button" data-ov="cards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>Danh sách</button>
-        <button type="button" data-ov="table"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Bảng thống kê</button>
-      </div>
-      <input class="input" id="fCust" type="search" list="custList" placeholder="Lọc theo tên khách…" autocomplete="off" aria-label="Lọc theo tên khách">
-      <datalist id="custList"></datalist>
-      <div class="chips" id="payChips"></div>
-      <div class="fbar">
+      <div class="ofind">
+        <input class="input" id="fCust" type="search" list="custList" placeholder="Tìm tên khách…" autocomplete="off" aria-label="Tìm theo tên khách">
         <button class="chip" type="button" id="fToggle" data-act="f-toggle" aria-expanded="false"></button>
-        <button class="link" type="button" id="fClear" data-act="f-clear" hidden>Xoá lọc</button>
       </div>
+      <datalist id="custList"></datalist>
+      <div class="oswitch" id="payChips"></div>
+      <div class="fbar" id="fActive" hidden><span class="sumline" id="fText"></span><button class="link" type="button" id="fClear" data-act="f-clear">Xoá lọc</button></div>
       <div class="card" id="fPanel" hidden></div>
       <div class="field" id="tGroupWrap" hidden><span class="label">Xem theo</span><div class="chips scroll" id="tGroup"></div></div>
       <div id="oSum"></div>
@@ -539,9 +550,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 
 <div class="pin-bg" id="pinBg" hidden>
   <div class="pin">
-    <div class="logo" aria-hidden="true" style="width:56px;height:56px;border-radius:16px">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-    </div>
+    <div class="logo" aria-hidden="true" style="width:96px;height:96px"></div>
     <h2>Nhập mã để mở sổ</h2>
     <div class="pin-dots" id="pinDots"></div>
     <div class="err" id="pinErr"></div>
@@ -663,7 +672,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 
   /* ---------- State ---------- */
   var S = {
-    rows: [], catalog: [], customers: new Map(), relations: DEFAULT_RELATIONS.slice(), extraProducts: [], images: {}, groups: [], pick: null,
+    rows: [], catalog: [], customers: new Map(), relations: DEFAULT_RELATIONS.slice(), extraProducts: [], images: {}, groups: [], pick: null, openM: {},
     rankBy: 'rev', rankAll: false,
     pin: store.get('ansam_pin') || '', tab: 'new', busy: false,
     form: null, npUnit: 'hộp', prodQuery: '',
@@ -889,11 +898,13 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     rows.forEach(function (r) {
       var k = r.date + '|' + norm(r.name), g = m.get(k);
       if (!g) { g = { key: k, date: r.date, name: r.name, items: [], total: 0, profit: 0, cost: 0 }; m.set(k, g); }
-      g.items.push(r); g.total += r.total; g.profit += r.profit; g.cost += r.cost;
+      g.items.push(r); g.cost += r.cost;
+      if (!isGift(r)) { g.total += r.total; g.profit += r.profit; } // món biếu nằm chung đơn không tính vào tiền bán
     });
     return Array.from(m.values()).map(function (g) {
       g.gift = g.items.every(isGift);
       g.debt = g.items.some(isDebt);
+      g.owed = g.items.reduce(function (s, r) { return s + (isDebt(r) ? r.total : 0); }, 0);
       var ms = g.items.map(methodOf).filter(Boolean);
       g.method = ms.indexOf('bank') >= 0 ? 'bank' : ms.indexOf('cash') >= 0 ? 'cash' : '';
       g.first = g.items[0];
@@ -1118,56 +1129,128 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     return s + '</svg>';
   }
 
-  function deltaHTML(cur, prev, label) {
-    if (!prev && !cur) return '<span class="delta flat">Không đổi so với ' + label + '</span>';
-    if (!prev) return '<span class="delta up">▲ Mới so với ' + label + '</span>';
-    var p = Math.round((cur - prev) / prev * 100);
-    var cls = p > 0 ? 'up' : p < 0 ? 'down' : 'flat';
-    return '<span class="delta ' + cls + '">' + (p > 0 ? '▲ ' : p < 0 ? '▼ ' : '') + Math.abs(p) + '% so với ' + label + ' (' + money(prev) + ')</span>';
+  function monthEnd(k) { var a = k.split('-'); return iso(new Date(+a[0], +a[1], 0)); }
+  function monthName(k) { return 'Tháng ' + Number(k.slice(5)) + '/' + k.slice(0, 4); }
+  /** Khoảng để so sánh: tháng này so với cùng số ngày của tháng trước, không so lệch ngày. */
+  function prevRange(from, to) {
+    var d = parse(from), len = daysBetween(from, to), full = to === monthEnd(from.slice(0, 7));
+    if (S.range === 'month' || from.slice(8) === '01' && full && from.slice(0, 7) === to.slice(0, 7)) {
+      var k = iso(new Date(d.getFullYear(), d.getMonth() - 1, 1)).slice(0, 7), e = monthEnd(k), x = k + to.slice(7);
+      return [k + '-01', S.range === 'month' && x < e ? x : e, S.range === 'month' ? 'cùng kỳ tháng trước' : 'tháng trước đó'];
+    }
+    if (S.range === 'year') return [(d.getFullYear() - 1) + '-01-01', (d.getFullYear() - 1) + to.slice(4), 'cùng kỳ năm ngoái'];
+    return [addDays(from, -len), addDays(from, -1), len === 1 ? 'hôm trước' : len + ' ngày trước đó'];
+  }
+  function sec(cls, title, aside, body) {
+    return '<div class="card stepc ' + cls + '"><div class="step"><h2>' + title + '</h2>' + (aside ? '<span class="aside">' + aside + '</span>' : '') + '</div>' + body + '</div>';
   }
 
   function renderStats() {
-    $$('#rangeChips .chip').forEach(function (b) { b.classList.toggle('on', b.dataset.range === S.range); });
-    $('#customRange').hidden = S.range !== 'custom';
-    var rg = rangeDates(), from = rg[0], to = rg[1];
+    var rg = rangeDates(), from = rg[0], to = rg[1], len = daysBetween(from, to);
+    var monthKey = from.slice(8) === '01' && (to === monthEnd(from.slice(0, 7)) || S.range === 'month') && from.slice(0, 7) === to.slice(0, 7) ? from.slice(0, 7) : '';
+    var name = monthKey ? monthName(monthKey) : from === to ? dayLabel(from) : dm(from) + ' – ' + dm(to);
+    var main = { today: 1, '7d': 1, month: 1 }[S.range];
+    $$('#view-stats [data-range]').forEach(function (b) { b.classList.toggle('on', b.dataset.range === S.range); });
+    $('#rangeOther').classList.toggle('on', !main);
+    $('#rangeOther').textContent = main ? 'Khác ▾' : S.range === 'custom' ? name : RANGE_LABELS[S.range];
+    $('#rangeOther').setAttribute('aria-expanded', S.rangeMore ? 'true' : 'false');
+    $('#rangeMore').hidden = !S.rangeMore;
+    $('#customRange').hidden = !(S.rangeMore && S.range === 'custom');
     if (S.range === 'custom') { $('#fromDate').value = from; $('#toDate').value = to; }
-    var len = daysBetween(from, to);
-    var cur = calc(from, to), prev = calc(addDays(from, -len), addDays(from, -1));
-    var margin = cur.rev ? Math.round(cur.profit / cur.rev * 100) : 0;
-    var prevLabel = len === 1 ? 'hôm trước' : len + ' ngày trước đó';
-    var html = '';
-    html += '<div class="card"><div class="range-info"><span>' + (from === to ? dayLabel(from) : dmy(from) + ' → ' + dmy(to)) + '</span><span>' + len + ' ngày</span></div>' +
-      '<div class="hero-kpi"><span class="label">Doanh thu</span><span class="v num">' + money(cur.rev) + '</span>' + deltaHTML(cur.rev, prev.rev, prevLabel) + '</div></div>';
-    html += '<div class="kpis">' +
-      kpi('Lợi nhuận', money(cur.profit), 'Biên lãi ' + margin + '%') +
-      kpi('Lượt mua', fmt(cur.count), cur.count ? 'TB ' + money(cur.rev / cur.count) + '/lượt' : 'Chưa có lượt mua') +
-      kpi('Còn nợ', money(cur.debt), cur.debtN ? cur.debtN + ' dòng chưa thu' : 'Đã thu đủ', cur.debt > 0) +
-      kpi('Biếu tặng', money(cur.gift), 'Tính theo giá nhập') +
-      '</div>';
-    if (!cur.rows.length) {
-      html += '<div class="empty">Chưa có đơn nào trong khoảng thời gian này.</div>';
-    } else {
-      if (len > 1) {
-        html += '<div class="card"><div class="step"><h2>' + (len > 62 ? 'Doanh thu theo tháng' : 'Doanh thu theo ngày') + '</h2></div>' +
-          '<div class="legend"><span><i style="background:var(--bar);opacity:.45"></i>Doanh thu</span><span><i style="background:var(--bar-2)"></i>Lợi nhuận</span><span>Bấm vào cột để xem số</span></div>' +
-          '<div class="chart" id="chart"></div><div id="barCap"></div></div>';
-      }
-      html += bestSellersHTML(cur);
-      if (len >= 14) html += weekdayHTML(from, to);
+    var cur = calc(from, to), pr = prevRange(from, to), prev = calc(pr[0], pr[1]);
+    var html = sec('s1', 'Bán được bao nhiêu?', name, heroHTML(cur, prev, pr[2])) + todoHTML() + monthsHTML(monthKey);
+    if (cur.prod.size) html += topProductsHTML(cur, name);
+    if (len === 1 && cur.rows.length) html += '<div class="dayb"><div class="day-head"><span>Đơn trong ngày</span></div>' + groupOrders(cur.rows).map(orderCard).join('') + '</div>';
+    var more = '';
+    if (cur.rows.length) {
+      if (len > 1) more += '<div class="card"><div class="step"><h2>' + (len > 62 ? 'Doanh thu theo tháng' : 'Doanh thu theo ngày') + '</h2></div>' +
+        '<div class="legend"><span><i style="background:var(--bar);opacity:.45"></i>Doanh thu</span><span><i style="background:var(--bar-2)"></i>Tiền lãi</span><span>Bấm vào cột để xem số</span></div>' +
+        '<div class="chart" id="chart"></div><div id="barCap"></div></div>';
+      more += bestSellersHTML(cur);
+      if (len >= 14) more += weekdayHTML(from, to);
       var custs = Array.from(cur.cust.values()).sort(function (a, b) { return b.rev - a.rev; }).slice(0, 6);
-      html += '<div class="card"><div class="step"><h2>Khách mua nhiều nhất</h2></div><div class="rank">' + custs.map(function (c) {
+      if (custs.length) more += '<div class="card"><div class="step"><h2>Khách mua nhiều nhất</h2></div><div class="rank">' + custs.map(function (c) {
         return rankRow(c.name, Object.keys(c.n).length + ' lần', c.rev, custs[0].rev);
       }).join('') + '</div></div>';
-      html += '<div class="card"><div class="step"><h2>Tiền về đâu</h2></div><div class="split">' +
-        '<div><small>Chuyển khoản</small><b class="num">' + money(cur.bank) + '</b></div>' +
-        '<div><small>Tiền mặt</small><b class="num">' + money(cur.cash) + '</b></div>' +
-        (cur.other ? '<div><small>Đã trả, chưa ghi cách</small><b class="num">' + money(cur.other) + '</b></div>' : '') +
-        '<div><small>Chưa thu</small><b class="num" style="color:var(--warn-fg)">' + money(cur.debt) + '</b></div></div></div>';
-      if (len === 1) html += '<div class="card"><div class="step"><h2>Đơn trong ngày</h2></div><div class="list">' + groupOrders(cur.rows).map(orderCard).join('') + '</div></div>';
+      var box = function (l, v) { return v ? '<div><small>' + l + '</small><b class="num">' + money(v) + '</b></div>' : ''; };
+      more += '<div class="card"><div class="step"><h2>Tiền về đâu</h2></div><div class="split">' + box('Chuyển khoản', cur.bank) + box('Tiền mặt', cur.cash) +
+        box('Đã trả, chưa ghi cách', cur.other) + box('Chưa thu', cur.debt) + box('Biếu tặng (giá nhập)', cur.gift) + '</div></div>';
     }
-    html += careHTML() + staleHTML();
+    more += staleHTML();
+    if (more) html += '<details class="more" id="statsMore"' + (S.moreOpen ? ' open' : '') + '><summary>Xem kỹ hơn: từng ngày, từng loại hàng, khách mua nhiều</summary><div>' + more + '</div></details>';
     $('#statsBody').innerHTML = html;
-    if (len > 1 && cur.rows.length) drawChart(from, to);
+    if (S.moreOpen) drawChart(from, to);
+  }
+
+  function heroHTML(cur, prev, label) {
+    if (!cur.count) {
+      var last = lastSaleDate(), k = last.slice(0, 7);
+      return '<div class="big-v num">0đ</div><div>Chưa có đơn bán nào trong khoảng này.</div>' + (k ? '<button class="btn ghost block" type="button" data-mon="' + k + '">Xem ' + monthName(k).toLowerCase() + ', tháng gần nhất có đơn</button>' : '');
+    }
+    var diff = cur.rev - prev.rev, pc = Math.max(0, Math.min(100, cur.rev ? cur.profit / cur.rev * 100 : 0));
+    var cmp = !prev.rev ? '' : !diff ? '<div class="cmp">Bằng ' + label + '</div>' :
+      '<div class="cmp ' + (diff > 0 ? 'up' : 'down') + '">' + (diff > 0 ? '▲ Nhiều hơn ' : '▼ Ít hơn ') + label + ': ' + (diff > 0 ? '+' : '−') + money(Math.abs(diff)) + '</div>';
+    return '<div><div class="big-v num">' + money(cur.rev) + '</div><span class="label">' + fmt(cur.count) + ' đơn, trung bình ' + money(cur.rev / cur.count) + ' một đơn</span></div>' + cmp +
+      '<div class="duo" role="img" aria-label="Lãi ' + Math.round(pc) + '% doanh thu"><i style="width:' + pc + '%"></i></div>' +
+      '<div class="duo-l"><div>Tiền lãi (' + Math.round(cur.profit / (cur.rev || 1) * 100) + '%)<b class="num">' + money(cur.profit) + '</b></div><div>Tiền nhập hàng<b class="num">' + money(cur.cost) + '</b></div></div>';
+  }
+  function lastSaleDate() { return S.rows.reduce(function (m, r) { return !isGift(r) && r.date > m ? r.date : m; }, ''); }
+  function ago(d) { var n = daysBetween(d, today()) - 1; return n <= 0 ? 'hôm nay' : n + ' ngày trước'; }
+
+  /** Việc cần làm: luôn tính đến hôm nay, không phụ thuộc khoảng thời gian đang chọn. */
+  function todoHTML() {
+    var h = '', last = lastSaleDate(), gap = last ? daysBetween(last, today()) - 1 : 0;
+    if (gap >= 7) h += '<div class="todo"><b>' + gap + ' ngày chưa ghi đơn nào</b><span class="label">Đơn cuối ngày ' + dmy(last) + '. Nếu có bán thì nhập bù để số liệu đúng.</span><button class="btn ghost" type="button" data-tab="new">Nhập đơn</button></div>';
+    var debts = groupOrders(S.rows).filter(function (g) { return g.debt; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (debts.length) {
+      h += '<div class="todo"><b>' + debts.length + ' đơn chưa thu tiền</b><span class="amt num">' + money(debts.reduce(function (s, g) { return s + g.owed; }, 0)) + '</span>' +
+        debts.slice(0, 3).map(function (g) {
+          return '<button class="trow" type="button" data-order="' + esc(g.key) + '"><span><b>' + esc(g.name) + '</b><small>Mua ' + ago(g.date) + '</small></span><strong class="num">' + money(g.owed) + ' ›</strong></button>';
+        }).join('') + (debts.length > 3 ? '<button class="btn ghost" type="button" data-act="see-debt">Xem cả ' + debts.length + ' đơn</button>' : '') + '</div>';
+    }
+    var care = gap >= 30 ? [] : careList().slice(0, 3); // sheet thiếu đơn lâu ngày thì danh sách này không đáng tin
+    if (care.length) h += '<div class="todo"><b>Khách quen lâu chưa quay lại</b>' + care.map(function (c) {
+      var fav = Object.keys(c.prods).sort(function (a, b) { return c.prods[b] - c.prods[a]; })[0] || '', tel = String(c.phone || '').replace(/[^\d+]/g, '');
+      return '<div class="trow">' + photo(fav, '', 'xs') + '<span><b>' + esc(c.name) + '</b><small>' + (daysBetween(c.last, today()) - 1) + ' ngày · hay mua ' + esc(fav) + '</small></span>' + (tel ? '<a href="tel:' + tel + '" target="_top">Gọi</a>' : '') + '</div>';
+    }).join('') + '</div>';
+    return sec('s3', 'Cần chú ý', 'Tính đến hôm nay', h || '<div>Mọi thứ ổn: đã thu đủ tiền, không có việc nào tồn.</div>');
+  }
+
+  function monthsHTML(sel) {
+    var by = {}, first = '', now = today().slice(0, 7);
+    S.rows.forEach(function (r) {
+      if (isGift(r) || r.date > today()) return;
+      var k = r.date.slice(0, 7), m = by[k] = by[k] || { rev: 0, profit: 0 };
+      m.rev += r.total; m.profit += r.profit; if (!first || k < first) first = k;
+    });
+    if (!first) return '';
+    var keys = [], d = parse(now + '-01');
+    while (iso(d).slice(0, 7) >= first && keys.length < 36) { keys.push(iso(d).slice(0, 7)); d.setMonth(d.getMonth() - 1); }
+    var show = S.allMonths ? keys : keys.slice(0, 6), max = Math.max.apply(null, show.map(function (k) { return by[k] ? by[k].rev : 0; }).concat([1]));
+    return sec('s2', 'Từng tháng ra sao?', 'Bấm để xem', '<div class="legend"><span><i style="background:var(--bar)"></i>Doanh thu</span><span><i style="background:var(--success)"></i>Tiền lãi</span><span>T' + Number(now.slice(5)) + ' tính đến hôm nay</span></div><div>' +
+      show.map(function (k) {
+        var m = by[k], l = 'T' + Number(k.slice(5));
+        return '<button class="mrow' + (k === sel ? ' on' : '') + '" type="button" data-mon="' + k + '" aria-label="' + monthName(k) + (m ? ', doanh thu ' + money(m.rev) + ', lãi ' + money(m.profit) : ', chưa có đơn') + '"><b>' + l + '</b>' +
+          (m ? '<span class="tr"><i style="width:' + Math.max(2, m.rev / max * 100) + '%"><i style="width:' + Math.max(0, Math.min(100, m.rev ? m.profit / m.rev * 100 : 0)) + '%"></i></i></span><span class="mv num">' + tr(m.rev) + '<small>lãi ' + tr(m.profit) + '</small></span>'
+            : '<span class="none">Chưa có đơn</span><span></span>') + '</button>';
+      }).join('') + '</div>' + (keys.length > 6 ? '<button class="btn ghost block" type="button" data-act="all-months">' + (S.allMonths ? 'Thu gọn' : 'Xem cả ' + keys.length + ' tháng') + '</button>' : ''));
+  }
+  function tr(n) { return (Math.round(n / 1e5) / 10).toLocaleString('vi-VN') + 'tr'; }
+
+  /** 5 món bán được nhiều tiền nhất, gộp các loại gói/hộp của cùng một món. */
+  function topProductsHTML(cur, name) {
+    var map = new Map();
+    cur.prod.forEach(function (p) {
+      var n = norm(p.name), fam = FAMILIES.filter(function (f) { return f.re.test(n); })[0], k = fam ? norm(fam.name) : n;
+      var g = map.get(k) || { name: fam ? fam.name : p.name, p: p, rev: 0, profit: 0 };
+      if (p.rev > g.p.rev) g.p = p;
+      g.rev += p.rev; g.profit += p.profit; map.set(k, g);
+    });
+    var list = Array.from(map.values()).sort(function (a, b) { return b.rev - a.rev; }).slice(0, 5);
+    return sec('s4', 'Món nào bán chạy?', name, '<div class="best">' + list.map(function (g, i) {
+      return '<div class="best-row"><span class="rk' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' + photo(g.p.name, g.p.unit, 'sm') + '<div class="bd"><div class="bt"><span>' + esc(g.name) + '</span><b class="num">' + money(g.rev) + '</b></div>' +
+        '<div class="meter"><i style="width:' + Math.max(2, g.rev / (list[0].rev || 1) * 100) + '%"></i></div><div class="bs num"><span>Lãi ' + money(g.profit) + '</span></div></div></div>';
+    }).join('') + '</div>');
   }
 
   function drawChart(from, to) {
@@ -1185,7 +1268,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     all.sort(function (a, b) { return b[by] - a[by] || b.rev - a.rev; });
     var list = S.rankAll ? all : all.slice(0, 6), max = Math.max(1, all.length ? all[0][by] : 1);
     var lab = { rev: 'Doanh thu', qty: 'Số lượng', profit: 'Tiền lãi' };
-    var h = '<div class="card"><div class="step"><h2>Sản phẩm bán chạy</h2></div>' +
+    var h = '<div class="card"><div class="step"><h2>Chi tiết từng loại hàng</h2></div>' +
       '<div class="chips">' + ['rev', 'qty', 'profit'].map(function (k) {
         return '<button class="chip' + (by === k ? ' on' : '') + '" type="button" data-rank="' + k + '">Theo ' + lab[k].toLowerCase() + '</button>';
       }).join('') + '</div>';
@@ -1229,18 +1312,12 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       '<div class="chart">' + svg + '</div></div>';
   }
 
-  function careHTML() {
+  /** Khách đã mua từ 2 lần, hơn 30 ngày chưa quay lại; mua nhiều tiền xếp trước. */
+  function careList() {
     var t = today();
-    var list = Array.from(S.customers.values()).filter(function (c) {
+    return Array.from(S.customers.values()).filter(function (c) {
       return Object.keys(c.dates).length >= 2 && daysBetween(c.last, t) - 1 >= 30;
-    }).sort(function (a, b) { return b.spent - a.spent; }).slice(0, 6);
-    if (!list.length) return '';
-    return '<div class="card"><div class="step"><h2>Khách quen nên hỏi thăm</h2></div><p class="sub">Đã mua từ 2 lần, hơn 30 ngày chưa quay lại (tính đến hôm nay)</p><div class="care">' +
-      list.map(function (c) {
-        var fav = Object.keys(c.prods).sort(function (a, b) { return c.prods[b] - c.prods[a]; })[0] || '';
-        return '<div class="care-row">' + photo(fav, '', 'xs') + '<div><b>' + esc(c.name) + '</b><small>' + Object.keys(c.dates).length + ' lần · hay mua ' + esc(fav) +
-          (c.phone ? ' · ' + esc(c.phone) : '') + '</small></div><span class="ago num">' + (daysBetween(c.last, t) - 1) + ' ngày</span></div>';
-      }).join('') + '</div></div>';
+    }).sort(function (a, b) { return b.spent - a.spent; });
   }
 
   function staleHTML() {
@@ -1255,7 +1332,6 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       }).join('') + '</div></div>';
   }
 
-  function kpi(k, v, s, warn) { return '<div class="kpi' + (warn ? ' warn' : '') + '"><span class="k">' + k + '</span><span class="v num">' + v + '</span><span class="s">' + s + '</span></div>'; }
   function rankRow(name, sub, v, max) {
     return '<div class="rank-row"><div class="t"><span>' + esc(name) + ' <small>· ' + esc(sub) + '</small></span><b class="num">' + money(v) + '</b></div>' +
       '<div class="meter"><i style="width:' + Math.max(2, v / (max || 1) * 100) + '%"></i></div></div>';
@@ -1268,9 +1344,11 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     return '<span class="pill paid">' + (g.method === 'cash' ? 'Tiền mặt' : g.method === 'bank' ? 'Chuyển khoản' : 'Đã trả') + '</span>';
   }
   function orderCard(g) {
-    var names = g.items.map(function (r) { return r.product + (r.qty !== 1 ? ' ×' + fmtQty(r.qty) : ''); }).join(', ');
-    return '<button class="order" type="button" data-order="' + esc(g.key) + '"><div class="o1"><b>' + esc(g.name) + '</b><strong class="num">' + money(g.total) + '</strong></div>' +
-      '<div class="o2"><span>' + esc(names) + '</span>' + payPill(g) + '</div></button>';
+    var names = g.items.map(function (r) { return r.product + (r.qty !== 1 ? ' ×' + fmtQty(r.qty) : ''); }).join(', '), it = g.items[0];
+    // Chỉ tô nổi đơn cần chú ý (chưa trả, biếu tặng); đơn đã trả ghi chữ nhỏ.
+    var st = g.debt || g.gift ? payPill(g) : '<em>' + (g.method === 'cash' ? 'Tiền mặt' : g.method === 'bank' ? 'Chuyển khoản' : 'Đã trả') + '</em>';
+    return '<button class="order' + (g.debt ? ' debt' : '') + '" type="button" data-order="' + esc(g.key) + '">' + photo(it.product, it.unit, 'sm') + '<div><div class="o1"><b>' + esc(g.name) + '</b><strong class="num">' + money(g.total) + '</strong></div>' +
+      '<div class="o2"><span>' + esc(names) + '</span>' + st + '</div></div></button>';
   }
 
   /* ---------- Đơn hàng: bộ lọc chung cho Danh sách + Bảng thống kê ---------- */
@@ -1278,6 +1356,11 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   var GROUPS = { rows: 'Từng dòng', day: 'Theo ngày', month: 'Theo tháng', cust: 'Theo khách', prod: 'Theo sản phẩm' };
   var GROUP_SORT = { rows: ['date', -1], day: ['key', -1], month: ['key', -1], cust: ['rev', -1], prod: ['rev', -1] };
   var PAY_LABEL = { gift: 'Biếu tặng', debt: 'Chưa trả', bank: 'Chuyển khoản', cash: 'Tiền mặt', paid: 'Đã trả' };
+  // Cột phụ: ẩn mặc định, bấm "Hiện đủ cột" để xem. Khi sao chép bảng vẫn lấy đủ cột.
+  var HIDE_COLS = {
+    rows: { qty: 1, unit: 1, list: 1, cost: 1, relation: 1, note: 1 }, day: { qty: 1, margin: 1, debt: 1 }, month: { qty: 1, margin: 1, debt: 1 },
+    cust: { qty: 1, profit: 1, margin: 1, debt: 1, relation: 1 }, prod: { margin: 1, share: 1, orders: 1, unit: 1, last: 1 }
+  };
   var TEXT_COLS = { date: 1, last: 1 };
 
   function payKind(r) { return isGift(r) ? 'gift' : isDebt(r) ? 'debt' : (methodOf(r) || 'paid'); }
@@ -1302,21 +1385,22 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 
   function renderOrders() {
     var f = S.f, rg = rangeOf(f.range, f.from, f.to);
-    $$('#view-orders .seg button').forEach(function (b) { b.classList.toggle('on', b.dataset.ov === S.oview); b.setAttribute('aria-pressed', b.dataset.ov === S.oview ? 'true' : 'false'); });
-    $('#payChips').innerHTML = [['all', 'Tất cả'], ['paid', 'Đã trả'], ['debt', 'Chưa trả'], ['gift', 'Biếu tặng']].map(function (x) {
+    var owe = groupOrders(S.rows).filter(function (g) { return g.debt; }).length;
+    $('#payChips').innerHTML = [['all', 'Tất cả'], ['debt', 'Chưa trả · ' + owe]].map(function (x) {
       return '<button class="chip' + (f.pay === x[0] ? ' on' : '') + '" type="button" data-fp="' + x[0] + '">' + x[1] + '</button>';
-    }).join('');
+    }).join('') + '<button class="chip" type="button" data-ov="' + (S.oview === 'table' ? 'cards">☰ Danh sách' : 'table">▦ Bảng') + '</button>';
     var parts = [];
     if (f.range !== 'all') parts.push(f.range === 'custom' ? dm(rg[0]) + ' – ' + dm(rg[1]) : RANGE_LABELS[f.range]);
+    if (f.pay === 'paid' || f.pay === 'gift') parts.push(PAY_LABEL[f.pay]);
     if (f.prod) { var cp = S.catalog.filter(function (p) { return p.key === f.prod; })[0]; parts.push(cp ? cp.product : 'Sản phẩm'); }
     if (f.method !== 'all') parts.push(PAY_LABEL[f.method]);
     if (f.rel) parts.push(f.rel);
     var tg = $('#fToggle');
-    tg.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg>' +
-      (parts.length ? 'Lọc: ' + esc(parts.join(' · ')) : 'Thời gian, sản phẩm, cách trả…');
+    tg.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg>' + (S.fOpen ? 'Đóng' : 'Lọc');
     tg.classList.toggle('on', parts.length > 0);
     tg.setAttribute('aria-expanded', S.fOpen ? 'true' : 'false');
-    $('#fClear').hidden = !(parts.length || f.cust || f.pay !== 'all');
+    $('#fActive').hidden = !parts.length;
+    $('#fText').innerHTML = 'Đang lọc: <b>' + esc(parts.join(' · ')) + '</b>';
     $('#fPanel').hidden = !S.fOpen;
     if (S.fOpen) renderFilterPanel();
     if (S.dlCount !== S.customers.size) {
@@ -1329,18 +1413,10 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     }).join('');
 
     var rows = filteredRows();
-    var orders = {}, rev = 0, profit = 0, debt = 0, debtOrders = {};
-    rows.forEach(function (r) {
-      if (isGift(r)) return;
-      orders[r.date + '|' + norm(r.name)] = 1; rev += r.total; profit += r.profit;
-      if (isDebt(r)) { debt += r.total; debtOrders[r.date + '|' + norm(r.name)] = 1; }
-    });
-    var nOrd = Object.keys(orders).length, nDebt = Object.keys(debtOrders).length;
-    $('#oSum').innerHTML = rows.length ? '<div class="kpis">' +
-      kpi('Số đơn', fmt(nOrd), fmt(rows.length) + ' dòng trong sheet') +
-      kpi('Doanh thu', money(rev), 'Không tính biếu tặng') +
-      kpi('Tiền lãi', money(profit), rev ? 'Biên lãi ' + Math.round(profit / rev * 100) + '%' : '—') +
-      kpi('Chưa thu', money(debt), nDebt ? nDebt + ' đơn còn nợ' : 'Đã thu đủ', debt > 0) + '</div>' : '';
+    var orders = {}, rev = 0, profit = 0;
+    rows.forEach(function (r) { if (!isGift(r)) { orders[r.date + '|' + norm(r.name)] = 1; rev += r.total; profit += r.profit; } });
+    var nOrd = Object.keys(orders).length;
+    $('#oSum').innerHTML = !nOrd ? '' : '<div class="sumline num"><b>' + fmt(nOrd) + ' đơn</b> · ' + (f.pay === 'debt' ? 'cần thu ' : 'bán ') + '<b>' + money(rev) + '</b>' + (f.pay === 'debt' ? '' : ' · lãi <b>' + money(profit) + '</b>') + '</div>';
 
     if (!rows.length) {
       $('#orderList').innerHTML = '<div class="empty">' + (S.rows.length ? 'Không có đơn nào khớp bộ lọc. Bấm "Xoá lọc" để xem lại tất cả.' : 'Chưa có đơn nào. Vào tab "Đơn mới" để nhập đơn đầu tiên.') + '</div>';
@@ -1362,20 +1438,37 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
         '<div class="field"><label class="label" for="fTo">Đến ngày</label><input class="input" type="date" id="fTo" value="' + rg[1] + '"></div></div>' : '') +
       '<div class="field"><label class="label" for="fProd">Sản phẩm</label><select class="input" id="fProd"><option value="">Tất cả sản phẩm</option>' +
         prods.map(function (p) { return '<option value="' + esc(p.key) + '"' + (f.prod === p.key ? ' selected' : '') + '>' + esc(p.product) + ' (' + esc(p.unit) + ')</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><span class="label">Tình trạng</span><div class="chips">' +
+        [['all', 'Tất cả'], ['paid', 'Đã trả'], ['debt', 'Chưa trả'], ['gift', 'Biếu tặng']].map(function (x) { return chip('fp', x[0], x[1], f.pay === x[0]); }).join('') + '</div></div>' +
       '<div class="field"><span class="label">Cách trả tiền</span><div class="chips">' +
         [['all', 'Tất cả'], ['bank', 'Chuyển khoản'], ['cash', 'Tiền mặt']].map(function (x) { return chip('fm', x[0], x[1], f.method === x[0]); }).join('') + '</div></div>' +
       '<div class="field"><label class="label" for="fRel">Quan hệ</label><select class="input" id="fRel"><option value="">Tất cả</option>' +
         Object.keys(rels).sort(function (a, b) { return a.localeCompare(b, 'vi'); }).map(function (r) { return '<option' + (f.rel === r ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select></div>';
   }
 
+  /** Không lọc: gập theo tháng, chỉ mở tháng mới nhất. Đang lọc/tìm: mở hết, hiện dần từng 40 đơn. */
   function renderCards(rows) {
-    var gs = groupOrders(rows), html = '', lastDate = '', shown = gs.slice(0, S.olimit), dayTotals = {};
-    gs.forEach(function (g) { if (!g.gift) dayTotals[g.date] = (dayTotals[g.date] || 0) + g.total; });
-    shown.forEach(function (g) {
-      if (g.date !== lastDate) { html += '<div class="day-head"><span>' + dayLabel(g.date) + '</span><span class="num">' + money(dayTotals[g.date] || 0) + '</span></div>'; lastDate = g.date; }
-      html += orderCard(g);
+    var f = S.f, gs = groupOrders(rows), months = new Map(), html = '', left = S.olimit;
+    var filtered = norm(f.cust) || f.range !== 'all' || f.prod || f.pay !== 'all' || f.method !== 'all' || f.rel;
+    gs.forEach(function (g) {
+      var k = g.date.slice(0, 7), m = months.get(k) || { rev: 0, profit: 0, n: 0, days: new Map() };
+      if (!g.gift) { m.rev += g.total; m.n++; g.items.forEach(function (r) { if (!isGift(r)) m.profit += r.profit; }); }
+      var day = m.days.get(g.date) || []; day.push(g); m.days.set(g.date, day); months.set(k, m);
     });
-    if (gs.length > shown.length) html += '<button class="btn ghost block" type="button" data-act="more">Xem thêm ' + Math.min(40, gs.length - shown.length) + ' đơn</button>';
+    Array.from(months.keys()).forEach(function (k, i) {
+      var m = months.get(k), open = filtered ? left > 0 : k in S.openM ? S.openM[k] : i === 0;
+      if (filtered && !open) return;
+      var head = '<span><b>' + monthName(k) + '</b><small class="num">' + m.n + ' đơn' + (f.pay === 'debt' ? '' : ' · lãi ' + money(m.profit)) + '</small></span><strong class="num">' + money(m.rev) + '</strong>';
+      html += filtered ? '<div class="mon">' + head + '</div>' : '<button class="mon" type="button" data-omon="' + k + '" aria-expanded="' + open + '">' + head +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
+      if (!open) return;
+      m.days.forEach(function (list, d) {
+        if (filtered && left <= 0) return;
+        var show = filtered ? list.slice(0, left) : list; left -= show.length;
+        html += '<div class="dayb"><div class="day-head"><span>' + dayLabel(d) + '</span>' + (list.length > 1 ? '<span class="num">' + money(list.reduce(function (s, g) { return s + (g.gift ? 0 : g.total); }, 0)) + '</span>' : '') + '</div>' + show.map(orderCard).join('') + '</div>';
+      });
+    });
+    if (filtered && gs.length > S.olimit) html += '<button class="btn ghost block" type="button" data-act="more">Xem thêm ' + Math.min(40, gs.length - S.olimit) + ' đơn</button>';
     $('#orderList').innerHTML = '<div class="list">' + html + '</div>';
   }
 
@@ -1385,7 +1478,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     if (g === 'rows') {
       cols = [
         { k: 'date', l: 'Ngày', stick: 1, h: function (r) { return dmy(r.date); } },
-        { k: 'name', l: 'Khách' },
+        { k: 'name', l: 'Khách', cls: 'nm' },
         { k: 'product', l: 'Sản phẩm', h: prodCell },
         { k: 'total', l: 'Thành tiền', m: 1, sum: 1 },
         { k: 'qty', l: 'SL', n: 1, sum: 1 },
@@ -1441,7 +1534,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   }
 
   function renderTable(rows) {
-    var m = tableModel(rows), cols = m.cols, data = m.data, isRows = S.tgroup === 'rows';
+    var m = tableModel(rows), cols = m.cols.filter(function (c) { return S.fullCols || !HIDE_COLS[S.tgroup][c.k]; }), data = m.data, isRows = S.tgroup === 'rows';
     if (!data.length) { $('#orderList').innerHTML = '<div class="empty">Chỉ có đơn biếu tặng trong bộ lọc này. Chọn "Từng dòng" để xem.</div>'; return; }
     var show = data.slice(0, S.tlimit);
     var cls = function (c) { return [c.stick ? 'stick' : '', (c.m || c.n || c.p) ? 'n' : '', c.cls || ''].join(' ').trim(); };
@@ -1456,7 +1549,8 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       var v = i === 0 ? 'Tổng' : c.sum ? (c.m ? money(sums[c.k]) : fmtQty(sums[c.k])) : c.k === 'margin' ? (sumRev ? Math.round(sumProfit / sumRev * 100) + '%' : '') : c.k === 'share' ? '100%' : '';
       return '<td class="' + cls(c) + '">' + v + '</td>';
     }).join('');
-    var h = '<div class="tbl-tools"><span class="label">' + fmt(data.length) + (isRows ? ' dòng · bấm vào dòng để xem đơn' : ' nhóm · không tính biếu tặng') + ' · vuốt ngang để xem thêm cột</span>' +
+    var h = '<div class="tbl-tools"><span class="label">' + fmt(data.length) + (isRows ? ' dòng · bấm vào dòng để xem đơn' : ' nhóm · không tính biếu tặng') + '</span>' +
+      '<button class="chip' + (S.fullCols ? ' on' : '') + '" type="button" data-act="full-cols">' + (S.fullCols ? 'Bớt cột' : 'Hiện đủ cột') + '</button>' +
       '<button class="link" type="button" data-act="copy-table">Sao chép bảng để dán vào Google Sheet</button></div>';
     h += '<div class="tbl-wrap" tabindex="0" aria-label="Bảng thống kê, cuộn ngang để xem thêm cột"><table class="tbl"><thead><tr>' + cols.map(function (c) {
       var on = S.tsort[0] === c.k;
@@ -1655,7 +1749,14 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     if (d.disc) { f.disc = +d.disc; renderCart(); return renderSummary(); }
     if (d.pay) { f.pay = d.pay; renderPay(); return renderSummary(); }
     if (d.day) { f.date = addDays(today(), +d.day); return renderPay(); }
-    if (d.range) { S.range = d.range; S.selBar = null; return renderStats(); }
+    if (d.range) { S.range = d.range; S.selBar = null; S.rangeMore = d.range === 'custom'; return renderStats(); }
+    if (d.mon) {
+      S.selBar = null; S.rangeMore = false;
+      if (d.mon === today().slice(0, 7)) S.range = 'month';
+      else { S.range = 'custom'; S.from = d.mon + '-01'; S.to = monthEnd(d.mon); }
+      renderStats(); return window.scrollTo(0, 0);
+    }
+    if (d.omon) { S.openM[d.omon] = t.getAttribute('aria-expanded') !== 'true'; return renderOrders(); }
     if (d.bar != null && t.matches('[data-bar]')) { S.selBar = S.selBar === +d.bar ? null : +d.bar; var rg = rangeDates(); return drawChart(rg[0], rg[1]); }
     if (d.ov) { S.oview = d.ov; return renderOrders(); }
     if (d.fp) { S.f.pay = d.fp; return resetOrdersPaging(); }
@@ -1678,6 +1779,10 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     if (d.rank) { S.rankBy = d.rank; return renderStats(); }
     switch (d.act) {
       case 'reorder': return reorder();
+      case 'range-more': S.rangeMore = !S.rangeMore; return renderStats();
+      case 'all-months': S.allMonths = !S.allMonths; return renderStats();
+      case 'full-cols': S.fullCols = !S.fullCols; return renderOrders();
+      case 'see-debt': S.f = { range: 'all', from: '', to: '', cust: '', prod: '', pay: 'debt', method: 'all', rel: '' }; $('#fCust').value = ''; S.oview = 'cards'; S.fOpen = false; return setTab('orders');
       case 'rank-all': S.rankAll = !S.rankAll; return renderStats();
       case 'font': return setBig(!document.documentElement.classList.contains('big'));
       case 'all-prods': S.allProds = true; return renderProducts();
@@ -1688,7 +1793,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       case 'np-cancel': $('#newProd').hidden = true; return;
       case 'np-add': return addNewProduct();
       case 'done-new': $('#doneBg').hidden = true; setTab('new'); $('#custName').focus(); return;
-      case 'done-stats': $('#doneBg').hidden = true; S.range = 'today'; return setTab('stats');
+      case 'done-stats': $('#doneBg').hidden = true; S.range = 'today'; S.rangeMore = false; return setTab('stats');
       case 'more': S.olimit += 40; return renderOrders();
       case 'tmore': S.tlimit += 60; return renderOrders();
       case 'f-toggle': S.fOpen = !S.fOpen; return renderOrders();
@@ -1780,6 +1885,11 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   $('#sheetBg').addEventListener('click', function (e) { if (e.target === this) closeDetail(); });
   $('#saveBtn').addEventListener('click', save);
   $('#refreshBtn').addEventListener('click', load);
+  document.addEventListener('toggle', function (e) {
+    if (e.target.id !== 'statsMore' || S.moreOpen === e.target.open) return;
+    S.moreOpen = e.target.open;
+    if (S.moreOpen) { var rg = rangeDates(); drawChart(rg[0], rg[1]); }
+  }, true);
   var resizeT;
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(function () { if (S.tab === 'stats') renderStats(); }, 150); });
 
