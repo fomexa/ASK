@@ -302,7 +302,9 @@ function readRows_(sh, L) {
 }
 
 function payload_(sh, L) {
-  return { ok: true, sheet: sh.getName(), rows: readRows_(sh, L), images: readImages_() };
+  const gid = sh.getSheetId(); // link mở đúng tab đơn hàng, cho nút "Sheet" trên đầu app
+  const url = SpreadsheetApp.getActive().getUrl().split('#')[0].split('?')[0] + '?gid=' + gid + '#gid=' + gid;
+  return { ok: true, sheet: sh.getName(), url: url, rows: readRows_(sh, L), images: readImages_() };
 }
 
 /** Đọc tab "Ảnh sản phẩm" (nếu có): cột A tên hàng, cột B link ảnh. */

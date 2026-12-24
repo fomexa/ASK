@@ -51,6 +51,7 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - **Thêm hoặc đổi ảnh không cần sửa code:** tạo tab tên **Ảnh sản phẩm**. Cột A ghi tên hàng (giống cột "Tên hàng"), cột B dán link ảnh bắt đầu bằng `https://`. Lấy link: mở ảnh trên web → chuột phải → "Sao chép địa chỉ hình ảnh". Bấm ↻ trên app để tải lại.
 
 ## Mẹo cho người mới dùng
+- **Sheet** (nút xanh trên đầu app): mở đúng file Google Sheet mà app đang đọc, để đối chiếu số liệu. Người mở cần có quyền xem file.
 - **Aa+** ở góc trên: phóng to chữ và nút cho dễ nhìn (app nhớ lựa chọn).
 - Gõ tên khách quen → bấm **↻ Mua lại giống lần trước** để điền sẵn đúng các món lần trước, chỉ cần sửa số lượng.
 - Mỗi món là một ô ảnh. Món có nhiều loại thì bấm vào ảnh, app hỏi bán **loại nào** (1 gói, hộp 5 gói, hộp 20 gói…). Chọn nhầm: bấm nút tên loại trong giỏ hàng để đổi.
