@@ -73,6 +73,7 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - **Khách quen nên hỏi thăm**: khách đã mua từ 2 lần nhưng hơn 30 ngày chưa quay lại.
 - **Sản phẩm lâu chưa bán**: món từng bán được nhưng hơn 30 ngày chưa có đơn.
 - Danh sách sản phẩm và giá tự lấy từ lần bán gần nhất trong sheet. Hộp bé: app tự quy từ giá hộp lớn. Khi tăng giá: sửa Thành tiền ở đơn mới, từ đơn sau app dùng giá đó.
+- **Nước hồng sâm (1, 5, 10, 20, 60 gói)** dùng giá cố định theo ansamkorea.com, ghi ở `PRICES` đầu phần script trong `Index`. Website đổi giá thì sửa số ở đó.
 
 ## Gặp lỗi?
 - *"Không tìm thấy tab…"*: tên tab bị đổi → sửa `SHEET_NAME` trong `Code.gs`.

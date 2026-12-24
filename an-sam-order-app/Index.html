@@ -531,6 +531,11 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
   'use strict';
 
   /* ---------- Settings ---------- */
+  // Giá bán hiện tại theo ansamkorea.com (24/12/2026). Dùng cho đơn mới; đơn cũ giữ nguyên giá lúc bán.
+  var PRICES = {
+    'Nước hồng sâm - 1 gói': 25000, 'Nước hồng sâm - 5 gói': 125000, 'Nước hồng sâm - 10 gói': 250000,
+    'Nước hồng sâm - 20 gói': 500000, 'Nước hồng sâm - 60 gói': 1350000
+  };
   var TOP_PRODUCTS = 12;                // số ô sản phẩm hiện sẵn ở bước 2
   var DEFAULT_DISCOUNT = 0;             // % giảm giá mặc định (giảm 10% chỉ phổ biến dịp khai trương – Tết)
   var DISCOUNTS = [0, 5, 10, 15, 20];
@@ -740,6 +745,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
       u.last = r.date;
       if (r.relation) rel.set(r.relation, (rel.get(r.relation) || 0) + 1);
     });
+    Object.keys(PRICES).forEach(function (n) { cat.forEach(function (c) { if (norm(c.product) === norm(n)) c.list = PRICES[n]; }); });
     S.extraProducts.forEach(function (p) { if (!cat.has(p.key)) cat.set(p.key, p); });
     S.catalog = Array.from(cat.values()).sort(function (a, b) { return b.count - a.count || a.product.localeCompare(b.product, 'vi'); });
     S.customers = cus;
