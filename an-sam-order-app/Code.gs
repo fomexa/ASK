@@ -3,6 +3,9 @@
  * Google Apps Script Web App ghi đơn hàng thẳng vào Google Sheet hiện tại.
  *
  * Cách cài: xem file HUONG-DAN.md
+ *
+ * Dòng dưới giới hạn quyền: app chỉ được đọc/ghi đúng file Google Sheet này. Không xoá.
+ * @OnlyCurrentDoc
  */
 
 const CONFIG = {
