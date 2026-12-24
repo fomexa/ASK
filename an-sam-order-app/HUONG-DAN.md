@@ -41,8 +41,8 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 - Mỗi sản phẩm trong đơn là 1 dòng (giống cách bạn đang nhập).
 - Ghi chú / Mua cho ai / Vấn đề sức khoẻ ghi ở dòng đầu tiên của đơn.
 - Đơn mới ghi ngay dưới đơn cuối cùng, không ghi đè dòng ghi chú ở cuối sheet.
-- STT / Số ngày mua: giữ công thức kéo sẵn. Giá nhập / Lợi nhuận: app ghi số, vì công thức cũ trỏ tới tab BẢNG GIÁ SẢN PHẨM không có trong file nên ra `#REF!`.
-- Cột Doanh thu / Lợi nhuận ở tab **Doanh Thu - Lợi nhuận** là số gõ tay, không tự tăng theo đơn mới. Xem số mới nhất ở app: Đơn hàng → Bảng thống kê → Theo tháng.
+- STT / Số ngày mua: giữ công thức kéo sẵn. Giá nhập / Lợi nhuận: app ghi bằng số, nên sau này sửa BẢNG GIÁ SẢN PHẨM thì lãi của đơn cũ không đổi.
+- Tab **Doanh Thu - Lợi nhuận** dùng công thức nên tự tính lại theo đơn mới. Tab này chỉ cộng đơn đã trả tiền; app cộng cả đơn chưa trả.
 
 ## Ảnh sản phẩm
 - 12 sản phẩm đã có sẵn ảnh, lấy từ kojamart.com (đã thu nhỏ và nhúng thẳng vào app nên tải nhanh, không phụ thuộc website).
