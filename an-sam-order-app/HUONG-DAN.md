@@ -53,7 +53,11 @@ Mỗi lần sửa `Code.gs` hoặc `Index`: **Triển khai → Quản lý các b
 ## Mẹo cho người mới dùng
 - **Aa+** ở góc trên: phóng to chữ và nút cho dễ nhìn (app nhớ lựa chọn).
 - Gõ tên khách quen → bấm **↻ Mua lại giống lần trước** để điền sẵn đúng các món lần trước, chỉ cần sửa số lượng.
-- Bấm vào ô sản phẩm nhiều lần = tăng số lượng. Bán nửa hộp / nửa ký: bấm **Lấy nửa**.
+- Mỗi món là một ô ảnh. Món có nhiều loại thì bấm vào ảnh, app hỏi bán **loại nào** (1 gói, hộp 5 gói, hộp 20 gói…). Chọn nhầm: bấm nút tên loại trong giỏ hàng để đổi.
+- Số lượng: bấm **+** / **−** trong giỏ hàng. Bán nửa hộp / nửa ký: bấm **Lấy nửa hộp** / **Lấy nửa kg**.
+- Cần loại chưa có (viên, vỉ, củ…): bấm **Loại khác…**, gõ 1 hộp chia được mấy cái, app tự tính giá, sửa được.
+- Loại chưa bán lần nào có ghi "Giá tự chia từ hộp lớn". Muốn đặt giá khác: bấm **Loại khác…**, chọn đơn vị, gõ giá bán. Bán xong đơn đó, lần sau app dùng giá này.
+- Muốn thêm loại cố định cho một món: sửa `FAMILIES` đầu phần script trong `Index`.
 - Bước 2 hiện 12 món hay bán nhất. Món khác: bấm **Xem thêm** hoặc gõ tên để tìm.
 - Giảm giá mặc định là **Không giảm**. Đổi mặc định: sửa `DEFAULT_DISCOUNT` trong `Index`.
 
