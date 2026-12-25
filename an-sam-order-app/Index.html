@@ -564,7 +564,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
 <div class="pin-bg" id="pinBg" hidden>
   <div class="pin">
     <div class="logo" aria-hidden="true" style="width:96px;height:96px"></div>
-    <h2>Nhập mã để mở sổ</h2>
+    <h2>Nhập mã rồi bấm ✓</h2>
     <div class="pin-dots" id="pinDots"></div>
     <div class="err" id="pinErr"></div>
     <div class="pad" id="pinPad"></div>
@@ -1714,7 +1714,7 @@ table.tbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size
     renderPinDots();
   }
   function renderPinDots() {
-    var n = Math.max(4, pinBuf.length);
+    var n = Math.max(6, pinBuf.length);
     $('#pinDots').innerHTML = Array.from({ length: n }, function (_, i) { return '<i class="' + (i < pinBuf.length ? 'f' : '') + '"></i>'; }).join('');
   }
   function submitPin() {
